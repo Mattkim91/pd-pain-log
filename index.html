@@ -7,6 +7,7 @@
 <meta name="description" content="복막투석 환자와 치료사가 함께 쓰는 통증·투석·운동 기록장">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ffffff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
@@ -330,13 +331,14 @@ dialog::backdrop{background:rgba(15,18,22,.5)}
 <div id="snack" role="status" hidden></div>
 <div id="sv" aria-hidden="true" hidden></div>
 
-<script src="qrcode.js?v=2.0.0"></script>
-<script src="cloud.js?v=2.0.0"></script>
+<script src="qrcode.js?v=2.1.0"></script>
+<script src="cloud.js?v=2.1.0"></script>
 <script>
 {
 /* ---------- 버전 ---------- */
-const VERSION='2.0.0';
+const VERSION='2.1.0';
 const CHANGES=[
+ ['2.1.0','2026-12-26',['휴대폰의 뒤로가기를 누르면 앱이 닫히지 않고 바로 앞 화면으로 돌아갑니다. 홈에서는 한 번 더 눌러야 닫힙니다.','통증 탭의 느낌, 편해진 방법, 증상, 메모 칸이 늘 펼쳐져 있습니다. 전처럼 필요한 것만 고르면 됩니다.','휴대폰이 다크 모드여도 밝은 화면으로 나오게 했습니다. 삼성 인터넷에서 어둡게 보이면 크롬으로 열어 주세요.','다음부터는 앱을 켜 두어도 새 버전으로 저절로 바뀝니다. 적는 중이면 다 적을 때까지 기다립니다.']],
  ['2.0.0','2026-12-26',['Claude 계정이나 로그인 없이 링크만 누르면 열립니다. 환자용 링크와 치료사용 링크가 따로 있습니다.','홈 화면에 앱으로 깔 수 있고, 인터넷이 끊겨도 열어서 적을 수 있습니다.','기록은 암호로 바꿔 저장합니다. 링크를 가진 사람만 볼 수 있으니 다른 사람에게 보내지 마세요.','투석기 화면을 사진으로 읽는 기능은 빠졌습니다. 숫자를 직접 적어 주세요.']],
  ['1.18.0','2026-12-25',['환자분이 적는 방법은 전과 같습니다. 예전 기록도 그대로입니다.','기록을 처음 적은 때가 자동으로 남습니다. 나중에 고쳐도 바뀌지 않습니다.','치료사 화면에서 치료를 바꾼 날을 남길 때 투석액 주입량, 약, 운동 같은 종류를 고릅니다.','분석용 파일에 며칠 뒤에 적었는지, 치료 변경 종류, 연구 번호, 앱 버전이 더 들어갑니다. 각 열의 뜻을 적은 항목 설명서도 설정에서 받을 수 있습니다.']],
  ['1.17.1','2026-12-25',['치료사 홈 화면의 순서를 바꿨습니다. 오늘 기록이 맨 위에 있고, 최근 14일 통증과 최근 7일 요약은 맨 아래에 있습니다.']],
@@ -548,7 +550,7 @@ function delRec(k,f,id){let body={};if(f==='painE'&&pRO())return;
  save(k,{[f]:{[id]:{...body,del:{at:Date.now(),by:S.me||null}}}});snack('기록을 지웠습니다.',()=>undel(k,f,id))}
 function undel(k,f,id){if(f==='painE'&&pRO())return;save(k,{[f]:{[id]:{del:null}}})}
 let snT=0,snFn=null,snLab='';
-function snack(t,fn,lab='되돌리기'){snFn=fn;snLab=lab;$('snack').innerHTML=`<span>${esc(t)}</span>${fn?`<button class="btn" id="snGo">${lab}</button>`:''}`;$('snack').hidden=false;clearTimeout(snT);snT=setTimeout(()=>{$('snack').hidden=true;snFn=null},9000)}
+function snack(t,fn,lab='되돌리기',ms=9000){snFn=fn;snLab=lab;$('snack').innerHTML=`<span>${esc(t)}</span>${fn?`<button class="btn" id="snGo">${lab}</button>`:''}`;$('snack').hidden=false;clearTimeout(snT);snT=setTimeout(()=>{$('snack').hidden=true;snFn=null},ms)}
 $('snack').addEventListener('click',e=>{if(e.target.id==='snGo'&&snFn){const f=snFn;if(snLab==='되돌리기'){f();snack('되돌렸습니다.');render()}else{$('snack').hidden=true;snFn=null;f()}}});
 
 /* ---------- 함께 쓰는 설정(운동 목록·연락처·농도): 저장소가 받을 때까지 기기에 보관하고 다시 보냄 ---------- */
@@ -788,7 +790,7 @@ function vPainRO(){const L=ents(S.date,'pain'),on=S.sel.pain,c={};for(const e of
 function vPain(){if(pRO())return vPainRO();
  const d=pDraft(),v=d.v,e=ent('pain'),sc=v.score;const cd=S.confirmDel==='pain';
  const rf=(v.sym||[]).filter(x=>FLAGS.includes(x));
- const mn=moreN(v),open=S.more?.key===d.key?S.more.open:mn>0,od=otherDrafts();
+ const od=otherDrafts();
  const ls=e?null:lastEnt('pain',x=>(x.sites||[]).length); /* 부위를 고른 뒤에도 남겨 둠: 사라지면 그림이 손가락 밑에서 움직임 */
  const list=ents(S.date,'pain'),sits=NRS.filter(([k])=>(v.sits||[]).includes(k)),ssv=ssN(v.ss,v.sits||[]),ssOpen=S.ssO?.key===d.key?S.ssO.open:!!ssv;
  return `<section class="card" data-sec="pain"><div class="hd"><h2>${dt()} 통증</h2>${monthBtn('pain')}</div>
@@ -811,8 +813,6 @@ function vPain(){if(pRO())return vPainRO();
  ${sits.length>1||ssv?`<button class="btn l more" id="ssTg" aria-expanded="${ssOpen}"><span>상황마다 점수가 달라요</span><i class="cv ${ssOpen?'u':'d'}" aria-hidden="true"></i></button>${ssOpen?`<div style="margin-top:6px">${sits.map(([k,l])=>`<label class="ssr"><span>${esc(l)}</span><select data-pss="${k}"><option value="">${sc==null?'고르기':'위와 같음'}</option>${[...Array(11)].map((_,i)=>`<option value="${i}" ${v.ss?.[k]===i?'selected':''}>${i}점</option>`).join('')}</select></label>`).join('')}</div>`:''}`:''}
  </div></div>
  ${d.b0?.belly||v.belly?`<h3 class="pq">그때 배에 투석액이 차 있었나요? <span class="small">(예전 질문)</span></h3>${ckList('belly',BELLY,{single:1,w:3})}`:''}
- <button class="btn l more" id="pMore" aria-expanded="${open}"><span>${open?'접기':'더 적기'}<small>느낌, 편해진 방법, 증상, 메모${mn?` · ${mn}개 적음`:''}</small></span><i class="cv ${open?'u':'d'}" aria-hidden="true"></i></button>
- ${open?`
  ${pq('어떤 느낌이었나요?')}${ckList('qual',QUAL,{w:2})}
  ${pq('어떻게 하면 편해졌나요?')}${ckList('relief',RELIEF,{w:2})}
  ${pq('걸을 때 무엇을 짚었나요?')}${ckList('aid',AID,{w:2})}
@@ -821,7 +821,7 @@ function vPain(){if(pRO())return vPainRO();
  ${pq('함께 느낀 증상이 있었나요?')}${ckList('sym',SYM,{w:2})}
  ${pq('바로 연락해야 하는 증상')}${ckList('sym',FLAGS,{red:FLAGS,w:1})}
  ${rf.length?callNow(rf):''}
- ${pq('메모')}<textarea data-pf="memo" rows="2" placeholder="예: 장 보고 와서 심해짐">${esc(v.memo??'')}</textarea>`:''}
+ ${pq('메모')}<textarea data-pf="memo" rows="2" placeholder="예: 장 보고 와서 심해짐">${esc(v.memo??'')}</textarea>
  <div class="savebar${d.dirty||e?'':' idle'}"><div class="small">${saveHint(d,e)}</div>
  <div class="row">${d.dirty?`<button class="btn l" id="pReset">${e?'되돌리기':'다시 쓰기'}</button>`:e?'<button class="btn l" id="pNew">새 기록</button>':''}
  <button class="btn" id="pSave" ${!canSave(v)||!d.dirty?'disabled':''}>저장</button></div></div></section>
@@ -845,7 +845,7 @@ function revCard(){if(S.date>today())return'';const r=day(S.date).rev||{},q=revQ
  ${q('walk','쉬지 않고 가장 오래 걸은 시간',WALKR)}${q('act','평소보다 얼마나 움직였나요?',ACTR)}${q('med','진통제를 먹었나요?',MEDR)}
  ${r.med==='먹음'?`<label class="f" style="margin-top:10px"><span>약 이름과 먹은 시간 (선택)</span><input type="text" data-revt="medW" value="${esc(r.medW||'')}" placeholder="예: 타이레놀 1알, 오후 3시"></label>`:''}
  ${exOnL(S.date).length&&!exDone(S.date)?q('skip','운동을 쉬었다면 이유는?',SKIPR):''}</section>`}
-function pSet(f,val){if(pRO())return;const d=pDraft();if(!d.dirty&&f!=='t'&&!S.sel.pain&&S.date===today())d.v.t=nowHM();d.v[f]=val;d.dirty=true;d.ts=Date.now();S.drafts[d.key]=d;saveDrafts();S.pflash='';if(MOREF.includes(f))S.more={key:d.key,open:true}}
+function pSet(f,val){if(pRO())return;const d=pDraft();if(!d.dirty&&f!=='t'&&!S.sel.pain&&S.date===today())d.v.t=nowHM();d.v[f]=val;d.dirty=true;d.ts=Date.now();S.drafts[d.key]=d;saveDrafts();S.pflash=''}
 function pNoneNow(){if(pRO())return;const has=day(S.date).painE?.none!==undefined;
  saveEnt('pain',{id:has?'none'+Date.now().toString(36):'none',t:S.date===today()?nowHM():'',score:0,none:true,at:Date.now(),by:S.me||null});render()}
 function pSaveNow(){if(pRO())return;S.ssO=null;const d=pDraft();if(!canSave(d.v))return;
@@ -857,7 +857,7 @@ function pSaveNow(){if(pRO())return;S.ssO=null;const d=pDraft();if(!canSave(d.v)
   if('ss'in p){const n=ssN(en.ss,en.sits||[]);p.ss=Object.fromEntries(NRS.map(([k])=>[k,n?.[k]??null]).filter(([k,x])=>x!=null||e.ss?.[k]!=null));if(!Object.keys(p.ss).length)delete p.ss} /* 서버는 칸마다 합치므로 지운 상황은 null로 보냄 */
   if('sym'in p&&e.flags)p.flags=null;if(!same(e.none,none))p.none=none;
   save(S.date,{painE:{[id]:{...(isObj(day(S.date).painE?.[id])?{}:all),...p,at:Date.now(),by:S.me||null}}})}
- delete S.sel.pain;dropDraft(d.key);S.pdr=null;S.more=null;S.confirmDel='';
+ delete S.sel.pain;dropDraft(d.key);S.pdr=null;S.confirmDel='';
  S.pflash=`${en.t||''} 통증 ${en.score}점 기록을 ${isNew?'저장했습니다':'고쳤습니다'}.`.trim();S.tab='home';
  render();scrollTo({top:0})}
 
@@ -1289,6 +1289,7 @@ function settings(focusLog){
  <div class="it"><b>링크 바꾸기</b><p class="small">링크가 다른 사람에게 새어 나갔거나 폰을 잃어버렸을 때 씁니다. 전 링크로는 더 적을 수 없고, 2시간 뒤에는 볼 수도 없습니다.</p><div class="row"><button class="btn l" id="rotBtn">링크 바꾸기</button></div></div>`}
  <h4>기록</h4>
  ${PWA.can()?`<div class="it"><b>홈 화면에 앱 깔기</b><p class="small">홈 화면의 아이콘을 누르면 바로 열립니다.</p><div class="row"><button class="btn l" data-inst="1">앱 깔기</button></div><p class="small" id="instMsg" role="status"></p></div>`:''}
+ ${/SamsungBrowser/.test(navigator.userAgent)?'<div class="it"><b>화면이 어둡게 보일 때</b><p class="small">이 앱은 밝은 화면만 씁니다. 삼성 인터넷은 다크 모드일 때 앱 화면까지 어둡게 바꿉니다. 삼성 인터넷 아래쪽 <b>≡</b>에서 다크 모드를 끄거나, 크롬에서 링크를 열어 앱을 다시 까세요.</p></div>':''}
  <div class="it"><b>저장 상태</b><p>${S.net===''?'함께 보는 기록에 저장됩니다.':S.net?netTxt():'기록을 불러오는 중입니다.'}</p><p class="small">기록은 암호로 바꿔 구글 저장소(Firebase)에 둡니다. 링크를 가진 사람만 풀어 볼 수 있습니다.</p></div>
  <div class="it"><b>지운 기록</b><p class="small">잘못 지운 기록을 되돌릴 수 있습니다.</p><div class="row"><button class="btn l" id="trashBtn">지운 기록 보기 (${trashList().length}개)</button></div></div>
  ${!isTh()?'':` <div class="it"><b>백업 파일 저장</b><p class="small">모든 기록을 파일 하나로 저장합니다. 건강 정보가 들어 있으니 다른 사람이 볼 수 없는 곳에 두세요. ${(()=>{let t=0;try{t=+localStorage.getItem(BK)||0}catch(e){}return t?'이 기기에서 마지막으로 저장한 때: '+when(t):'이 기기에서는 아직 저장한 적이 없습니다.'})()}</p><div class="row"><button class="btn l" id="bkBtn">백업 파일 저장</button></div><p class="small" id="bkMsg" role="status"></p></div>
@@ -1299,7 +1300,7 @@ function settings(focusLog){
  <div class="it"><b>기록 복사</b><p class="small">모든 기록을 글(JSON)로 복사합니다. 메모장 등에 붙여 넣어 보관할 수 있습니다. 맨 앞 <code>counts</code>에 항목별 기록한 날 수와 개수가 들어 있습니다.</p><div class="row"><button class="btn l" id="copyAll">모든 기록 복사</button><span class="small" id="copyMsg"></span></div><textarea id="copyBox" hidden readonly style="margin-top:8px"></textarea></div>`}
  <div class="it"><b>사용법</b><div class="row"><button class="btn l" id="help2">사용법 다시 보기</button></div></div>
  <h4 id="logH">버전 · 업데이트 내역</h4>
- <p>지금 버전 <b>v${VERSION}</b>. 새 버전은 앱을 닫았다가 다시 열면 자동으로 적용됩니다.</p>
+ <p>지금 버전 <b>v${VERSION}</b>. 새 버전은 저절로 적용됩니다.</p>
  ${logHtml(CHANGES)}</div>`;
  if(!$('dlg').open)$('dlg').showModal();
  if(focusLog)$('logH').scrollIntoView();else if(fresh)$('dlg').scrollTop=0;
@@ -1534,9 +1535,9 @@ view.addEventListener('click',e=>{const t=e.target.closest('button,[data-site]')
  if(t.dataset.chgdel){const y=scrollY;if(S.confirmDel!=='chg')S.confirmDel='chg';else{const[k,id]=t.dataset.chgdel.split('|');delRec(k,'chgE',id);S.confirmDel='';S.chg=''}render();scrollTo(0,y);return}
  if(t.dataset.chgk){const y=scrollY,v=t.dataset.chgk,c=t.dataset.cid;if(c){const[k,id]=c.split('|');save(k,{chgE:{[id]:{kind:v}}});snack('종류를 남겼습니다.',()=>save(k,{chgE:{[id]:{kind:null}}}))}else S.chgF={d:$('chgD').value,t:$('chgT').value,k:v};editing=false;render();scrollTo(0,y);view.querySelector(`[data-chgk="${v}"]${c?'':':not([data-cid])'}`)?.focus({preventScroll:true});return}
  if(t.id==='chgGo'){const k=$('chgD').value,v=$('chgT').value.trim(),kd=S.chgF?.k,no=(m,e)=>{$('chgMsg').textContent=m;e?.focus()};if(!k||k>today()){no('바꾼 날을 골라 주세요.',$('chgD'));return}if(!kd){no('무엇을 바꿨는지 골라 주세요.',view.querySelector('[data-chgk]:not([data-cid])'));return}if(!v){no('바꾼 내용을 적어 주세요.',$('chgT'));return}const id='c'+Date.now().toString(36);save(k,{chgE:{[id]:{text:v,kind:kd,at:Date.now(),by:S.me||null}}});S.chgF=null;S.chg=k+'|'+id;S.fd.chg=false;if(k>baseD())S.date=today();S.confirmDel='';$('chgT').value='';$('chgD').value='';editing=false;render();$('chgSec')?.scrollIntoView();return}
- if(t.id==='pReset'){dropDraft(dKey());S.pdr=null;S.more=null;S.pflash='';S.confirmDel='';render();return}
+ if(t.id==='pReset'){dropDraft(dKey());S.pdr=null;S.pflash='';S.confirmDel='';render();return}
  if(t.id==='pNew'){delete S.sel.pain;S.pflash='';S.confirmDel='';render();return}
- if(t.id==='pMore'){S.more={key:dKey(),open:t.getAttribute('aria-expanded')!=='true'};const y=scrollY;render();scrollTo(0,y);$('pMore')?.focus({preventScroll:true});return}
+
  if(t.dataset.neg){const i=$(t.dataset.neg);if(i.value){i.value=String(-i.value);i.dispatchEvent(new Event('input',{bubbles:true}))}return}
  if(t.id==='pNone'){pNoneNow();return}
  if(t.dataset.undonone){if(pRO())return;dropDraft(S.date+'|'+t.dataset.undonone);save(S.date,{painE:{[t.dataset.undonone]:null}});render();return}
@@ -1609,6 +1610,49 @@ dlg.addEventListener('click',async e=>{const t=e.target.closest('button')||e.tar
 dlg.addEventListener('input',e=>{const t=e.target;if(S.alD&&(t.id==='alT'||t.id==='alM'))S.alD.v[t.id==='alT'?'t':'memo']=t.value;if(t.dataset.ei)exDraft[+t.dataset.ei][t.dataset.ef]=t.dataset.ef==='n'?+t.value:t.value});
 dlg.addEventListener('change',e=>{const t=e.target;if(t.id==='bkOver'){$('bkGo').disabled=!t.checked&&!bkP?.n.add;return}if(t.dataset.al&&S.alD){const v=S.alD.v,c=(v.sym||[]).filter(x=>x!==t.dataset.al);if(t.checked)c.push(t.dataset.al);v.sym=c;const b=$('alSave');if(b)b.disabled=!c.length;return}if(t.dataset.ei)exDraft[+t.dataset.ei][t.dataset.ef]=t.value});
 
+/* ---------- 뒤로가기 ----------
+   열린 단계만큼 방문 기록을 쌓아 두고, 뒤로가기를 누르면 맨 위 단계부터 하나씩 닫음.
+   0 = 다음에 누르면 앱이 닫힘, 1 = 홈, 그 위로 다른 탭(더보기 안의 화면은 한 칸 더), 창, 설정에서 연 창.
+   크롬은 사용자가 화면을 누르지 않은 동안 쌓은 기록을 건너뛰므로, 누를 때마다 맞춤 */
+const BACK=(()=>{const H=history,dl=$('dlg');let cur=H.state?.bk||0,busy=0,last='home',par='',bye=false;try{H.scrollRestoration='manual'}catch(e){}
+ const gated=()=>document.body.classList.contains('gated'),sub=()=>dl.open&&!!$('toSet');
+ const lay=()=>gated()?($('gate').querySelector('[data-g=back]')?1:0):(S.tab==='home'?0:par&&!isTh()?2:1)+(dl.open?1:0)+(sub()?1:0);
+ function seen(){if(S.tab===last)return;par=last==='more'&&['talk','trend'].includes(S.tab)?'more':'';last=S.tab}
+ function fit(){if(busy||location.hash.length>20)return;seen();const n=lay()+1;if(bye){bye=false;if(!snFn)$('snack').hidden=true}
+  while(cur<n)H.pushState({bk:++cur},'');
+  if(cur>n){busy=setTimeout(()=>{busy=0},600);H.go(n-cur);cur=n}}
+ function shut(){if(gated())return gStart();if(sub())return settings();if(dl.open)return dl.close();
+  document.activeElement?.blur?.();editing=false;S.tab=par&&!isTh()?par:'home';par='';last=S.tab;S.confirmDel='';S.pflash='';S.newE={};$('exw')?.remove();render();scrollTo(0,0)}
+ addEventListener('popstate',e=>{if(location.hash.length>20)return;const n=e.state?.bk||0;
+  if(busy){clearTimeout(busy);busy=0;cur=n;fit();return}
+  if(n>=cur){cur=n;fit();return} /* 앞으로 가기는 쓰지 않음 */
+  cur=n;seen();for(let i=0;i<6&&lay()+1>Math.max(n,1);i++)shut();
+  if(!n){snack('한 번 더 누르면 앱이 닫힙니다.',null,'',3000);bye=true;setTimeout(()=>{if(bye)fit()},3000)}});
+ addEventListener('click',()=>setTimeout(fit,0),true);
+ dl.addEventListener('cancel',e=>{if(sub()){e.preventDefault();settings();fit()}}); /* 크롬은 창이 열려 있으면 뒤로가기를 창 닫기로 먼저 보냄 */
+ dl.addEventListener('close',()=>fit());
+ return{fit}})();
+
+/* ---------- 켜 둔 앱을 새 버전으로 ----------
+   앱으로 돌아왔을 때와 30분마다 sw.js의 버전을 보고, 새 버전이 있으면 쉬는 틈에 다시 엶. 보던 탭과 날짜는 그대로 둠 */
+const UK='pd-pain-up';
+{let tch=0,back=Date.now(),at=0,due='',tm=0;
+ const get=()=>{try{return JSON.parse(sessionStorage.getItem(UK)||'{}')}catch(e){return{}}};
+ const txt=()=>['talkIn','exnIn','chgT'].some(i=>$(i)?.value&&$(i).value!==$(i).defaultValue);
+ /* 적는 중, 창이 열림, 되돌리기 단추가 보임, 아직 못 보낸 기록이 있음 가운데 하나라도 있으면 기다림 */
+ const free=()=>S.mode==='db'&&!editing&&!$('dlg').open&&!snFn&&!Object.keys(S.bad).length&&!pendKeys().length&&!Object.keys(qc).length&&!txt()&&!S.confirmDel&&!(S.tab==='pain'&&!pRO()&&pDraft().dirty)&&!document.body.classList.contains('gated');
+ const turn=()=>{if(!due||!free())return;const n=Date.now();if(!document.hidden&&n-tch<2e4&&tch>back)return; /* 돌아와서 아직 누르지 않았거나 20초 쉬었을 때 */
+  clearInterval(tm);try{sessionStorage.setItem(UK,JSON.stringify({v:due,at:n,tab:S.tab,date:S.date===today()?'':S.date}))}catch(e){return}due='';location.reload()};
+ const look=async()=>{if(due||Date.now()-at<6e4||S.mode!=='db')return;at=Date.now();
+  try{const r=await fetch('sw.js',{cache:'no-cache'}),v=r.ok&&(await r.text()).match(/VER='([\d.]+)'/)?.[1],u=get();
+   if(!v||cmpV(v,VERSION)<=0||u.v===v&&Date.now()-u.at<18e5)return; /* 다시 열어도 전 버전이면 30분 뒤에 다시 해 봄 */
+   due=v;clearInterval(tm);tm=setInterval(turn,2000);turn()}catch(e){}};
+ for(const t of ['pointerdown','keydown','input'])addEventListener(t,()=>{tch=Date.now()},true);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){back=Date.now();look()}});
+ setInterval(()=>{if(!document.hidden)look()},18e5)}
+/* 저절로 다시 열렸으면 보던 곳으로 */
+const upAt=()=>{try{const u=JSON.parse(sessionStorage.getItem(UK)||'{}');if(u.tab&&Date.now()-u.at<3e4){sessionStorage.setItem(UK,JSON.stringify({v:u.v,at:u.at}));return{tab:u.tab,date:u.date}}}catch(e){}return{}};
+
 /* ---------- 시작 ---------- */
 function start(h){
  S.date=h?.date||today();S.tab=h?.tab==='health'?'pd':h?.tab||'home';if(h?.sel)S.sel=h.sel;if(h?.drafts)S.drafts=h.drafts;loadDrafts();
@@ -1617,6 +1661,7 @@ function start(h){
  window.claude?.hot?.snapshot?.(()=>({date:S.date,tab:S.tab,sel:S.sel,drafts:S.drafts,ob:Object.fromEntries(pendKeys().map(k=>[k,pend(k)])),qc:Object.fromEntries(Object.entries(qc).map(([c,{draft,body,bases,at}])=>[c,{draft,body,bases,at}])),g:1}));
  let seen=!!h?.g,prev=null;try{seen=seen||!!localStorage.getItem(GK);prev=localStorage.getItem(VK)}catch(e){seen=true}
  if(!seen)guide();else if(cmpV(VERSION,prev||'1.1.0')>0)updateNotice(prev||'1.1.0');
+ BACK.fit();
  if(!window.claude?.use){stat('이 기기에만 저장됩니다.');return}
  (async()=>{
 
@@ -1687,7 +1732,7 @@ async function enter(k){
  try{PDC.saveKey(k)}catch(e){gate('<h2>이 화면에서는 쓸 수 없습니다</h2><p>기기에 저장할 수 없는 화면입니다. 시크릿 창이라면 닫고, 크롬이나 삼성 인터넷의 보통 창에서 링크를 다시 눌러 주세요.</p>');return}
  try{localStorage.setItem(OK,k.role==='t'?'1':'0')}catch(e){}
  await PDC.connect(k,onNet);navigator.storage?.persist?.().catch(()=>{});
- document.body.classList.remove('gated');$('gate').innerHTML='';start({})}
+ document.body.classList.remove('gated');$('gate').innerHTML='';start(upAt())}
 async function boot(){
  const k=PDC.parseKey(location.hash),had=PDC.loadKey(),raw=location.hash.length>20;gK=k;gH=had;
  if(raw)history.replaceState(null,'',location.pathname+location.search); /* 열쇠가 주소창과 방문 기록에 남지 않게 함 */
