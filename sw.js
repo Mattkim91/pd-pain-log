@@ -1,6 +1,6 @@
 /* 인터넷이 끊겨도 앱 화면이 열리게 함. 기록은 여기서 다루지 않음(기록은 cloud.js와 기기 저장소).
    같은 주소(github.io)를 쓰는 다른 앱의 보관함은 건드리지 않음: 이름이 pd-pain- 으로 시작하는 것만 지움 */
-const VER='2.1.0',V='pd-pain-app-'+VER,FONT='pd-pain-font-1'; /* 버전을 올릴 때 index.html의 VERSION, ?v=와 함께 바꿈 (tools/check.js가 확인) */
+const VER='2.1.1',V='pd-pain-app-'+VER,FONT='pd-pain-font-1'; /* 버전을 올릴 때 index.html의 VERSION, ?v=와 함께 바꿈 (tools/check.js가 확인) */
 const SHELL=['./','cloud.js?v='+VER,'qrcode.js?v='+VER,'manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('pd-pain-')&&k!==V&&k!==FONT).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

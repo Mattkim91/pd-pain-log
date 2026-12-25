@@ -153,7 +153,7 @@ body.gated{background:var(--bg)}
 .ent[aria-pressed=true]{background:var(--deep2);box-shadow:inset 0 0 0 1.5px var(--deep);color:#00515f}
 .fh{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;background:var(--soft);border-radius:16px;padding:16px}
 .fh label{max-width:10em}
-.nh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}.nh label{color:var(--ink2);font-size:17px;font-weight:600}.nh input{width:auto!important;min-width:8.4em}
+.nh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:4px 0}.nh label{white-space:nowrap;color:var(--ink2);font-size:17px;font-weight:600}.nh input{width:auto!important;min-width:8.4em}
 /* 홈 */
 .ht{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:end;min-height:112px}
 .hero h2{font-size:18px;font-weight:600;color:var(--ink2);align-self:start}
@@ -185,7 +185,7 @@ body.gated{background:var(--bg)}
 .sc{flex:none;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
 .nt1{background:var(--soft);border-radius:16px;padding:14px 16px;margin:8px 0 0}.nt1 p{margin:4px 0 0;white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
 /* 통증 */
-h3.pq{margin:30px 0 10px;font-size:19px;letter-spacing:-.02em}.pq+.hint{margin-top:-6px}
+h3.pq{margin:30px 0 10px;font-size:19px;letter-spacing:-.02em}.mst{font-size:16px;font-weight:600;color:var(--mut);white-space:nowrap;letter-spacing:0}.mst.y{color:var(--deep);font-weight:700}.pq+.hint{margin-top:-6px}
 .nrs{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px;margin-top:4px}
 .nrs button{height:54px;border:0;border-radius:13px;font-weight:600;font-size:21px;padding:0;font-variant-numeric:tabular-nums}
 .nrs button[aria-pressed=true]{color:#fff;font-weight:800}
@@ -331,13 +331,14 @@ dialog::backdrop{background:rgba(15,18,22,.5)}
 <div id="snack" role="status" hidden></div>
 <div id="sv" aria-hidden="true" hidden></div>
 
-<script src="qrcode.js?v=2.1.0"></script>
-<script src="cloud.js?v=2.1.0"></script>
+<script src="qrcode.js?v=2.1.1"></script>
+<script src="cloud.js?v=2.1.1"></script>
 <script>
 {
 /* ---------- 버전 ---------- */
-const VERSION='2.1.0';
+const VERSION='2.1.1';
 const CHANGES=[
+ ['2.1.1','2026-12-26',['홈에서 뒤로가기를 누르면 앱이 닫히기 전에 늘 안내가 먼저 나옵니다. 앱을 열자마자 눌러도 나옵니다.','통증 기록의 문항마다 (필수)와 (선택)을 붙였습니다. 필수는 아픈 곳과 점수 두 가지입니다. 0점이면 아픈 곳은 고르지 않아도 됩니다.','삼성 인터넷으로 쓰는 폰에서는 설정에 크롬으로 옮기는 단추가 나옵니다. 크롬에서는 다크 모드여도 늘 밝게 보입니다.']],
  ['2.1.0','2026-12-26',['휴대폰의 뒤로가기를 누르면 앱이 닫히지 않고 바로 앞 화면으로 돌아갑니다. 홈에서는 한 번 더 눌러야 닫힙니다.','통증 탭의 느낌, 편해진 방법, 증상, 메모 칸이 늘 펼쳐져 있습니다. 전처럼 필요한 것만 고르면 됩니다.','휴대폰이 다크 모드여도 밝은 화면으로 나오게 했습니다. 삼성 인터넷에서 어둡게 보이면 크롬으로 열어 주세요.','다음부터는 앱을 켜 두어도 새 버전으로 저절로 바뀝니다. 적는 중이면 다 적을 때까지 기다립니다.']],
  ['2.0.0','2026-12-26',['Claude 계정이나 로그인 없이 링크만 누르면 열립니다. 환자용 링크와 치료사용 링크가 따로 있습니다.','홈 화면에 앱으로 깔 수 있고, 인터넷이 끊겨도 열어서 적을 수 있습니다.','기록은 암호로 바꿔 저장합니다. 링크를 가진 사람만 볼 수 있으니 다른 사람에게 보내지 마세요.','투석기 화면을 사진으로 읽는 기능은 빠졌습니다. 숫자를 직접 적어 주세요.']],
  ['1.18.0','2026-12-25',['환자분이 적는 방법은 전과 같습니다. 예전 기록도 그대로입니다.','기록을 처음 적은 때가 자동으로 남습니다. 나중에 고쳐도 바뀌지 않습니다.','치료사 화면에서 치료를 바꾼 날을 남길 때 투석액 주입량, 약, 운동 같은 종류를 고릅니다.','분석용 파일에 며칠 뒤에 적었는지, 치료 변경 종류, 연구 번호, 앱 버전이 더 들어갑니다. 각 열의 뜻을 적은 항목 설명서도 설정에서 받을 수 있습니다.']],
@@ -751,7 +752,9 @@ function hero(){const fut=S.date>today(),isT=S.date===today(),l=ents(S.date,'pai
 function ckList(f,list,o={}){const v=S.pdr.v,cur=v[f];
  return `<div class="cks${o.w?' w'+o.w:''}" role="group">${list.map(x=>{const[k,l]=Array.isArray(x)?x:[x,x];const on=o.single?cur===k:(cur||[]).includes(k);
   return `<label class="ck${o.red?.includes(k)?' red':''}"><input type="checkbox" data-pf="${f}" data-v="${esc(k)}"${o.single?' data-single="1"':''}${o.none===k?' data-none="1"':''}${on?' checked':''}><span>${esc(pl(l))}</span></label>`}).join('')}</div>`}
-const pq=(title,hint='')=>`<h3 class="pq">${title}</h3>${hint?`<p class="hint">${hint}</p>`:''}`;
+/* 문항마다 붙는 표시. 필수는 canSave와 맞아야 함 */
+const must=n=>n?'<span class="mst y">(필수)</span>':'<span class="mst">(선택)</span>';
+const pq=(title,hint='')=>`<h3 class="pq">${title} ${must()}</h3>${hint?`<p class="hint">${hint}</p>`:''}`;
 const telHtml=()=>S.tel.no?`<div>연락처: <a class="tel" href="tel:${esc(S.tel.no.replace(/[^\d+]/g,''))}">${esc([S.tel.name,S.tel.no].filter(Boolean).join(' '))}</a></div>`:'';
 /* 최근 위험 증상: 적은 사람에게는 이틀 동안 연락 안내, 다른 사람에게는 확인할 때까지(14일) */
 const sosBtn=()=>`<button class="sos" id="sos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 19.5h18.4zM12 10v4.5M12 17v.1"/></svg><span><b>몸에 이상이 있어요</b><small>숨참, 가슴 통증, 열, 뿌연 배액</small></span><i class="cv" aria-hidden="true"></i></button>`;
@@ -798,18 +801,18 @@ function vPain(){if(pRO())return vPainRO();
  ${list.length||e?entBar('pain',x=>{if(x.none)return '안 아픔';const s=pScore(x);const st=pSits(x).map(k=>{const l=NSH[k];return l&&hasSs(x)?l+' '+sitScore(x,k):l}).filter(Boolean);return s==null?'':`${s}점${st.length?' · '+st.join('·'):''}`}):''}
  ${S.pflash?`<div class="ok" role="status">${esc(S.pflash)}</div>`:''}
  ${e?`<div class="fh"><div><b>${esc(e.t||'시간 없음')} 기록 고치는 중</b><div class="small">${e.by?esc(who(e.by))+' · ':''}${e.at?when(e.at):''}</div>${d.reb?'<div class="small redt">고치는 사이 바뀐 내용을 합쳤습니다. 저장하면 내가 고친 칸만 바뀝니다.</div>':''}</div>
- <div class="row"><label class="f"><span>아팠던 시간</span><input type="time" data-pf="t" value="${esc(v.t??'')}"></label>
+ <div class="row"><label class="f"><span>아팠던 시간 ${must()}</span><input type="time" data-pf="t" value="${esc(v.t??'')}"></label>
  <button class="btn ${cd?'r':'o'}" data-del="pain">${cd?'정말 지울까요?':'이 기록 지우기'}</button></div></div>`
- :`<div class="nh"><label for="pT">아팠던 시간</label><input id="pT" type="time" data-pf="t" value="${esc(v.t??'')}"></div>`}
+ :`<div class="nh"><label for="pT">아팠던 시간 ${must()}</label><input id="pT" type="time" data-pf="t" value="${esc(v.t??'')}"></div>`}
  <div class="bm"><div>
- <h3 class="pq">어디가 아팠나요?${v.am?' <span class="small">(선택)</span>':''}</h3>
+ <h3 class="pq">어디가 아팠나요? ${must(!v.am&&v.score!==0)}</h3>
  <p class="hint">뒷모습입니다. 여러 곳을 골라도 됩니다.</p>
  ${ls?`<button class="btn l same" data-same="${esc(ls.e.sites.join(','))}">지난번과 같은 곳<small>${ls.e.sites.map(sname).map(esc).join(', ')}</small></button>`:''}
  ${bodySvg(v.sites||[])}${(v.sites||[]).length?`<p class="pk">${(v.sites||[]).map(sname).map(esc).join(', ')}</p>`:''}</div>
  <div>
- <h3 class="pq">얼마나 아팠나요?</h3>
+ <h3 class="pq">얼마나 아팠나요? ${must(1)}</h3>
  ${nrsPad('score',sc,'통증')}
- ${pq('어떤 상황에서 아팠나요?','아래부터는 고르지 않아도 됩니다.')}${ckList('sits',NRS,{w:1})}
+ ${pq('어떤 상황에서 아팠나요?')}${ckList('sits',NRS,{w:1})}
  ${sits.length>1||ssv?`<button class="btn l more" id="ssTg" aria-expanded="${ssOpen}"><span>상황마다 점수가 달라요</span><i class="cv ${ssOpen?'u':'d'}" aria-hidden="true"></i></button>${ssOpen?`<div style="margin-top:6px">${sits.map(([k,l])=>`<label class="ssr"><span>${esc(l)}</span><select data-pss="${k}"><option value="">${sc==null?'고르기':'위와 같음'}</option>${[...Array(11)].map((_,i)=>`<option value="${i}" ${v.ss?.[k]===i?'selected':''}>${i}점</option>`).join('')}</select></label>`).join('')}</div>`:''}`:''}
  </div></div>
  ${d.b0?.belly||v.belly?`<h3 class="pq">그때 배에 투석액이 차 있었나요? <span class="small">(예전 질문)</span></h3>${ckList('belly',BELLY,{single:1,w:3})}`:''}
@@ -1288,8 +1291,11 @@ function settings(focusLog){
  <div class="it"><b>내 다른 기기에서 열기</b><p class="small">치료사용 링크입니다. 환자분에게 보내지 마세요.</p><div class="row"><button class="btn l" data-link="t">치료사용 QR과 링크</button></div></div>
  <div class="it"><b>링크 바꾸기</b><p class="small">링크가 다른 사람에게 새어 나갔거나 폰을 잃어버렸을 때 씁니다. 전 링크로는 더 적을 수 없고, 2시간 뒤에는 볼 수도 없습니다.</p><div class="row"><button class="btn l" id="rotBtn">링크 바꾸기</button></div></div>`}
  <h4>기록</h4>
+ ${SB?`<div class="it"><b>화면이 어둡게 보일 때</b><p class="small">폰이 다크 모드이면 삼성 인터넷이 이 앱까지 어둡게 바꿉니다. 크롬으로 옮기면 늘 밝게 나옵니다. 기록은 그대로 있습니다.</p>
+ <ol class="small" style="margin:8px 0 12px;padding-inline-start:1.3em"><li>아래 <b>크롬으로 열기</b>를 누릅니다.</li><li>홈 화면에서 지금 쓰는 일지 아이콘을 지웁니다.</li><li>크롬에 열린 일지에서 <b>더보기</b>, <b>설정</b>, <b>앱 깔기</b>를 차례로 누릅니다.</li></ol>
+ <div class="row"><button class="btn" data-cr="go">크롬으로 열기</button><button class="btn l" data-cr="copy">링크 복사</button></div><p class="small" id="crMsg" role="status"></p>
+ <details style="margin-top:10px"><summary>삼성 인터넷을 계속 쓰려면</summary><p class="small">삼성 인터넷 설정의 <b>웹페이지 보기 및 스크롤</b>에서 <b>다크 모드</b>를 누르고, 웹 화면을 강제로 어둡게 하는 기능을 끕니다. 버전에 따라 메뉴 이름이 조금 다릅니다.</p></details></div>`:''}
  ${PWA.can()?`<div class="it"><b>홈 화면에 앱 깔기</b><p class="small">홈 화면의 아이콘을 누르면 바로 열립니다.</p><div class="row"><button class="btn l" data-inst="1">앱 깔기</button></div><p class="small" id="instMsg" role="status"></p></div>`:''}
- ${/SamsungBrowser/.test(navigator.userAgent)?'<div class="it"><b>화면이 어둡게 보일 때</b><p class="small">이 앱은 밝은 화면만 씁니다. 삼성 인터넷은 다크 모드일 때 앱 화면까지 어둡게 바꿉니다. 삼성 인터넷 아래쪽 <b>≡</b>에서 다크 모드를 끄거나, 크롬에서 링크를 열어 앱을 다시 까세요.</p></div>':''}
  <div class="it"><b>저장 상태</b><p>${S.net===''?'함께 보는 기록에 저장됩니다.':S.net?netTxt():'기록을 불러오는 중입니다.'}</p><p class="small">기록은 암호로 바꿔 구글 저장소(Firebase)에 둡니다. 링크를 가진 사람만 풀어 볼 수 있습니다.</p></div>
  <div class="it"><b>지운 기록</b><p class="small">잘못 지운 기록을 되돌릴 수 있습니다.</p><div class="row"><button class="btn l" id="trashBtn">지운 기록 보기 (${trashList().length}개)</button></div></div>
  ${!isTh()?'':` <div class="it"><b>백업 파일 저장</b><p class="small">모든 기록을 파일 하나로 저장합니다. 건강 정보가 들어 있으니 다른 사람이 볼 수 없는 곳에 두세요. ${(()=>{let t=0;try{t=+localStorage.getItem(BK)||0}catch(e){}return t?'이 기기에서 마지막으로 저장한 때: '+when(t):'이 기기에서는 아직 저장한 적이 없습니다.'})()}</p><div class="row"><button class="btn l" id="bkBtn">백업 파일 저장</button></div><p class="small" id="bkMsg" role="status"></p></div>
@@ -1590,6 +1596,10 @@ dlg.addEventListener('click',async e=>{const t=e.target.closest('button')||e.tar
  if(t.id==='rotCopy'){copyTo(PDC.rules(rotR,PDC.cur.r.rid,Date.now()+72e5),$('rotMsg'),'규칙을 복사했습니다. 2시간 안에 3번까지 마쳐 주세요.');return}
  if(t.id==='rotGo'){rotGo(t);return}
  if(t.dataset.inst){PWA.go($('instMsg'));return}
+ if(t.dataset.cr){const m=$('crMsg'),k=PDC.cur.k;
+  if(pendKeys().length||Object.keys(qc).length){m.textContent='아직 보내지 못한 기록이 있습니다. 인터넷에 연결된 뒤 다시 눌러 주세요.';return}
+  if(otherDrafts('').length){m.textContent='쓰다 만 통증 기록이 있습니다. 먼저 저장해 주세요.';return}
+  t.dataset.cr==='go'?toCr(k,m):copyTo(PDC.linkOf(k,k.role),m,'복사했습니다. 크롬 주소창에 붙여 넣으세요.');return}
  if(t.dataset.pref){const k=t.dataset.pref;S.pref[k]=['agg','view'].includes(k)?t.dataset.v:+t.dataset.v;if(k==='view'){S.exT=undefined;S.trM=false}savePref();settings();render();return}
  if(t.id==='concSave'){const v=$('concIn').value.split(/[,\s]+/).map(x=>x.trim()).filter(x=>x&&!isNaN(+x)&&!hard('pd','conc',x));if(v.length){S.concs=v;saveCfg({concs:S.concs});settings();render()}return}
  if(t.id==='telSave'){S.tel={name:$('telName').value.trim(),no:$('telNo').value.trim()};saveCfg({tel:S.tel});settings();render();return}
@@ -1614,21 +1624,30 @@ dlg.addEventListener('change',e=>{const t=e.target;if(t.id==='bkOver'){$('bkGo')
    열린 단계만큼 방문 기록을 쌓아 두고, 뒤로가기를 누르면 맨 위 단계부터 하나씩 닫음.
    0 = 다음에 누르면 앱이 닫힘, 1 = 홈, 그 위로 다른 탭(더보기 안의 화면은 한 칸 더), 창, 설정에서 연 창.
    크롬은 사용자가 화면을 누르지 않은 동안 쌓은 기록을 건너뛰므로, 누를 때마다 맞춤 */
-const BACK=(()=>{const H=history,dl=$('dlg');let cur=H.state?.bk||0,busy=0,last='home',par='',bye=false;try{H.scrollRestoration='manual'}catch(e){}
+const BACK=(()=>{const H=history,dl=$('dlg');let cur=H.state?.bk||0,busy=0,last='home',par='',bye=false,byT=0,cw=null;
+ const touch=matchMedia('(pointer:coarse)').matches||/Android/.test(navigator.userAgent);try{H.scrollRestoration='manual'}catch(e){}
  const gated=()=>document.body.classList.contains('gated'),sub=()=>dl.open&&!!$('toSet');
  const lay=()=>gated()?($('gate').querySelector('[data-g=back]')?1:0):(S.tab==='home'?0:par&&!isTh()?2:1)+(dl.open?1:0)+(sub()?1:0);
  function seen(){if(S.tab===last)return;par=last==='more'&&['talk','trend'].includes(S.tab)?'more':'';last=S.tab}
- function fit(){if(busy||location.hash.length>20)return;seen();const n=lay()+1;if(bye){bye=false;if(!snFn)$('snack').hidden=true}
+ function fit(){if(busy||bye||location.hash.length>20)return;seen();const n=lay()+1;
   while(cur<n)H.pushState({bk:++cur},'');
-  if(cur>n){busy=setTimeout(()=>{busy=0},600);H.go(n-cur);cur=n}}
+  if(cur>n){busy=setTimeout(()=>{busy=0},600);H.go(n-cur);cur=n}
+  arm()}
+ /* 홈에서는 닫기 요청(CloseWatcher)도 받아 둠. 앱을 열고 아직 누르지 않았거나 안내가 사라진 뒤에는 크롬이 방문 기록을 건너뛰어 안내 없이 닫히기 때문 */
+ function arm(){if(!touch||bye||lay()){cw?.destroy();cw=null;return}
+  if(!cw&&window.CloseWatcher)try{const w=cw=new CloseWatcher();w.onclose=()=>{if(cw!==w)return;cw=null;if(!lay())warn()}}catch(e){cw=null}}
+ /* 안내가 떠 있는 3초 동안은 맨 아래 칸에 있어서 한 번 더 누르면 닫힘 */
+ function warn(){bye=true;arm();snack('한 번 더 누르면 앱이 닫힙니다.',null,'',3000);clearTimeout(byT);byT=setTimeout(()=>{stay();fit()},3000);
+  if(cur>0){busy=setTimeout(()=>{busy=0},600);H.go(-cur);cur=0}}
+ function stay(){if(!bye)return;bye=false;clearTimeout(byT);if(!snFn)$('snack').hidden=true}
  function shut(){if(gated())return gStart();if(sub())return settings();if(dl.open)return dl.close();
   document.activeElement?.blur?.();editing=false;S.tab=par&&!isTh()?par:'home';par='';last=S.tab;S.confirmDel='';S.pflash='';S.newE={};$('exw')?.remove();render();scrollTo(0,0)}
  addEventListener('popstate',e=>{if(location.hash.length>20)return;const n=e.state?.bk||0;
   if(busy){clearTimeout(busy);busy=0;cur=n;fit();return}
   if(n>=cur){cur=n;fit();return} /* 앞으로 가기는 쓰지 않음 */
   cur=n;seen();for(let i=0;i<6&&lay()+1>Math.max(n,1);i++)shut();
-  if(!n){snack('한 번 더 누르면 앱이 닫힙니다.',null,'',3000);bye=true;setTimeout(()=>{if(bye)fit()},3000)}});
- addEventListener('click',()=>setTimeout(fit,0),true);
+  n?arm():warn()});
+ addEventListener('click',()=>{stay();setTimeout(fit,0)},true);
  dl.addEventListener('cancel',e=>{if(sub()){e.preventDefault();settings();fit()}}); /* 크롬은 창이 열려 있으면 뒤로가기를 창 닫기로 먼저 보냄 */
  dl.addEventListener('close',()=>fit());
  return{fit}})();
@@ -1701,6 +1720,11 @@ function gStart(msg=''){gate(`<h2>통증·투석 일지</h2><p>받은 링크를 
 function gSwitch(){const same=gK.pid===gH.pid&&gK.secret===gH.secret;
  gate(same?`<h2>${RN[gK.role]} 링크입니다</h2><p>이 기기는 지금 <b>${RN[gH.role]}</b>으로 쓰고 있습니다. 어느 쪽으로 열까요?</p><button class="btn big" data-g="old">${RN[gH.role]}으로 계속 쓰기</button><button class="btn l big" data-g="new">${RN[gK.role]}으로 바꾸기</button>`
  :`<h2>새 링크입니다</h2><p>이 기기에서 쓰던 일지와 다른 링크입니다. 치료사가 새로 보내 준 링크라면 <b>새 링크로 열기</b>를 누르세요. 아직 보내지 못한 기록이 이 기기에 있으면 새 링크로 보냅니다.</p><button class="btn big" data-g="new">새 링크로 열기</button><button class="btn l big" data-g="old">쓰던 일지 열기</button>`)}
+/* 삼성 인터넷은 다크 모드일 때 화면을 억지로 어둡게 바꾸고, 앱에서는 알아채거나 막을 수 없음(삼성 개발자 포럼 22937, 2026-11까지 봄). 그래서 크롬으로 열게 함 */
+const SB=/SamsungBrowser/.test(navigator.userAgent);
+const toCr=(k,m)=>{location.href=PDC.linkOf(k,k.role).replace(/^https?/,'intent')+`#Intent;scheme=${location.protocol.slice(0,-1)};package=com.android.chrome;end`;
+ setTimeout(()=>{if(!document.hidden)m.textContent='크롬이 열리지 않으면 링크를 복사해 크롬 주소창에 붙여 넣으세요.'},1500)};
+function gSams(){gate(`<h2>크롬에서 열어 주세요</h2><p>지금은 삼성 인터넷으로 열렸습니다. 폰이 다크 모드이면 삼성 인터넷이 이 앱까지 어둡게 바꿉니다. 크롬에서는 늘 밝게 나옵니다.</p><button class="btn big" data-g="cr">크롬으로 열기</button><button class="btn l big" data-g="copy">링크 복사하기</button><p class="small" id="gMsg" role="status" style="margin-top:10px"></p><button class="btn o big" data-g="here">그냥 여기서 열기</button>`)}
 /* 카카오톡 같은 앱 안의 화면은 닫으면 다시 찾기 어렵고 앱으로 깔 수도 없음 */
 function gInapp(){const k=/KAKAOTALK/i.test(navigator.userAgent);gate(`<h2>인터넷 앱에서 열어 주세요</h2><p>${k?'카카오톡':'다른 앱'} 안에서 열린 화면입니다. 크롬이나 삼성 인터넷에서 열면 홈 화면에 앱으로 깔 수 있습니다.</p>${k?'<button class="btn big" data-g="ext">인터넷 앱으로 열기</button>':''}<button class="btn ${k?'l':''} big" data-g="copy">링크 복사하기</button><p class="small" id="gMsg" role="status" style="margin-top:10px">${k?'':'링크를 복사해 크롬이나 삼성 인터넷의 주소창에 붙여 넣으세요.'}</p><button class="btn o big" data-g="here">그냥 여기서 열기</button>`)}
 /* 처음 설정: 열쇠는 이 기기에서 만들고, 저장소에는 방 이름만 든 규칙을 붙여 넣음 */
@@ -1726,7 +1750,8 @@ $('gate').onclick=async e=>{const b=e.target.closest('[data-g]');if(!b)return;co
  else if(g==='setup')gSetup();else if(g==='back')gStart();else if(g==='rules')copyTo(gS.rules,$('gRm'),'규칙을 복사했습니다. Firebase의 규칙 화면에 붙여 넣으세요.');else if(g==='check')gCheck(b);
  else if(g==='new'||g==='here')enter(gK);else if(g==='old')enter(gH);
  else if(g==='ext')location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(PDC.linkOf(gK,gK.role));
- else if(g==='copy')copyTo(PDC.linkOf(gK,gK.role),$('gMsg'),'복사했습니다. 크롬이나 삼성 인터넷의 주소창에 붙여 넣으세요.')};
+ else if(g==='cr')toCr(gK,$('gMsg'));
+ else if(g==='copy')copyTo(PDC.linkOf(gK,gK.role),$('gMsg'),`복사했습니다. ${SB?'크롬':'크롬이나 삼성 인터넷의'} 주소창에 붙여 넣으세요.`)};
 /* 일지 열기 */
 async function enter(k){
  try{PDC.saveKey(k)}catch(e){gate('<h2>이 화면에서는 쓸 수 없습니다</h2><p>기기에 저장할 수 없는 화면입니다. 시크릿 창이라면 닫고, 크롬이나 삼성 인터넷의 보통 창에서 링크를 다시 눌러 주세요.</p>');return}
@@ -1739,6 +1764,7 @@ async function boot(){
  if(!window.isSecureContext||!crypto?.subtle){gate('<h2>이 화면에서는 쓸 수 없습니다</h2><p>크롬이나 삼성 인터넷에서 링크를 다시 눌러 주세요.</p>');return}
  if('serviceWorker' in navigator&&(location.protocol==='https:'||PDC.LOCAL&&/[?&]sw\b/.test(location.search)))navigator.serviceWorker.register('sw.js').catch(()=>{});
  if(k&&!had&&/KAKAOTALK|NAVER\(inapp|Line\/|Instagram|FBAN|FBAV|DaumApps/i.test(navigator.userAgent)){gInapp();return}
+ if(k&&!had&&SB){gSams();return}
  if(k&&had&&PDC.keyStr(k)!==PDC.keyStr(had)){gSwitch();return}
  if(k||had){await enter(k||had);return}
  gStart(raw?'링크가 끝까지 붙지 않았습니다. 받은 링크를 다시 눌러 주세요.':'')}
