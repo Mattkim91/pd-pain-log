@@ -167,7 +167,7 @@ body.gated{background:var(--bg)}
 .w7 span,.strip span{font-size:14px;line-height:18px;height:18px;color:var(--mut);font-weight:500;flex:none}
 .w7 .now span{color:var(--ink);font-weight:800}
 .strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;height:156px;margin:14px 0 10px}
-.strip div{gap:4px}.strip b{font-size:14px;line-height:16px;font-weight:600;color:var(--ink2);letter-spacing:-.05em;flex:none}
+.strip div{gap:4px}.strip span{white-space:nowrap}.strip b{font-size:14px;line-height:16px;font-weight:600;color:var(--ink2);letter-spacing:-.05em;flex:none}
 .hb{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.hb .btn{flex:1 1 auto;min-height:58px;padding-inline:14px;white-space:nowrap}.hb .hp{flex:1.6 1 auto}
 .hn{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:16px;font-weight:600;color:var(--deep)}.hn .lnk{margin:0 0 0 auto}
 .card.sc1{padding:4px 20px}
@@ -238,7 +238,7 @@ h3.pq{margin:30px 0 10px;font-size:19px;letter-spacing:-.02em}.mst{font-size:16p
 .hwp{flex:1 0 100%;padding:14px 16px;background:var(--soft);border-radius:14px;font-size:17px;white-space:pre-line}
 .exw{overflow-x:auto;margin:0 -20px}
 .ex{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0}
-.ex .nm{position:sticky;left:0;z-index:2;background:var(--bg);text-align:left;white-space:normal;width:min(46vw,300px);min-width:min(46vw,300px);max-width:min(46vw,300px);box-shadow:1px 0 0 var(--line);padding-left:20px}
+.ex .nm{position:sticky;left:0;z-index:2;background:var(--bg);text-align:left;white-space:normal;width:min(46vw/var(--z,1),300px);min-width:min(46vw/var(--z,1),300px);max-width:min(46vw/var(--z,1),300px);box-shadow:1px 0 0 var(--line);padding-left:20px}
 .ex thead .nm{z-index:3}
 .ex tr.grp td{background:var(--soft);font-weight:600;text-align:left;color:var(--mut)}
 .ex .nm small{display:block;color:var(--mut);font-size:15px}
@@ -268,7 +268,7 @@ td.l,th.l{text-align:left;white-space:normal}
 .trash{border-bottom:1px solid var(--line);padding:16px 0;display:grid;gap:10px}
 .log{padding:16px 0;border-bottom:1px solid var(--line)}.log ul{margin:6px 0 0;padding-inline-start:1.1em}.log li{margin:5px 0;font-size:17px}
 /* 창 */
-dialog{border:0;border-radius:24px;padding:0;width:min(100vw - 48px,760px);max-height:min(90vh,100%);background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.28)}
+dialog{border:0;border-radius:24px;padding:0;width:min(100vw/var(--z,1) - 48px,760px);max-height:min(90vh/var(--z,1),100%);background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.28)}
 dialog::backdrop{background:rgba(15,18,22,.5)}
 .dh{position:sticky;top:0;background:var(--bg);padding:16px 14px 12px 20px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;z-index:4;border-bottom:1px solid var(--line)}
 .dh h3{font-size:20px;letter-spacing:-.025em}
@@ -295,9 +295,9 @@ dialog::backdrop{background:rgba(15,18,22,.5)}
  .fl1{border-radius:18px;margin-bottom:14px}.cks.w2{grid-template-columns:repeat(3,minmax(0,1fr))}.bm .cks.w1{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:900px){.nrs{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}}
-@media(max-width:639px){.bm{grid-template-columns:minmax(0,1fr)}.top{zoom:calc(1/var(--z,1))}
+@media(max-width:639px){.bm{grid-template-columns:minmax(0,1fr)}.top{zoom:calc(1/var(--z,1))}.wk,.strip{zoom:calc(min(1.05,var(--z,1))/var(--z,1))} /* 칸이 좁아 글자를 키우면 숫자가 겹치므로 표와 막대는 1.05배까지만 */
  .savebar .row{flex:1 1 100%;flex-wrap:nowrap}.savebar .btn{flex:1 1 0;min-width:0;padding-inline:8px}.savebar #pSave{flex-grow:1.7}
- dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:94vh;max-height:94dvh}
+ dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:calc(94vh/var(--z,1));max-height:calc(94dvh/var(--z,1))} /* 화면 높이 단위도 zoom만큼 커지므로 나누어야 창 위쪽이 잘리지 않음 */
  .gd .st{grid-template-columns:1fr;gap:2px}
  .stack thead{display:none}.stack tr{display:grid;padding-block:14px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:128px;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:120px;margin-inline-start:-128px;white-space:normal;color:var(--mut);font-size:16px}.stack td:empty{display:none}
  .erow{grid-template-columns:minmax(0,1fr) 44px}.erow select{grid-column:1/-1}.erow .dose{grid-column:1/2}}
@@ -331,13 +331,14 @@ dialog::backdrop{background:rgba(15,18,22,.5)}
 <div id="snack" role="status" hidden></div>
 <div id="sv" aria-hidden="true" hidden></div>
 
-<script src="qrcode.js?v=2.1.1"></script>
-<script src="cloud.js?v=2.1.1"></script>
+<script src="qrcode.js?v=2.2.0"></script>
+<script src="cloud.js?v=2.2.0"></script>
 <script>
 {
 /* ---------- 버전 ---------- */
-const VERSION='2.1.1';
+const VERSION='2.2.0';
 const CHANGES=[
+ ['2.2.0','2026-12-26',['새 휴대폰에서 처음 열 때 기록을 받는 동안 "기록 없음" 대신 "불러오는 중"이라고 나옵니다.','자정이 지나 새벽 4시까지는 저녁 혈압과 하루 마무리를 어제 기록으로 적습니다. 어제 하루 마무리를 빠뜨렸으면 다음 날 오후 5시까지 홈에 한 줄로 알려 줍니다.','소통이나 운동 느낌을 적다가 다른 화면으로 가도 적던 글이 남아 있습니다.','최근 7일 평균과 요약, 치료를 바꾼 뒤의 비교, 통증과 수치의 관계에서 아직 다 적지 않은 오늘은 뺍니다. 아침에 보면 실제보다 좋아 보이던 문제를 고쳤습니다. 막대와 그래프에는 오늘도 그대로 나옵니다.','치료사 화면: 백업한 지 30일이 지나면 홈에 알림이 나옵니다. 치료사용 링크를 잃지 않게 보관하는 방법을 링크 화면에 적었습니다. 운동 목록을 고치다가 닫으면 이어서 고칠 수 있습니다.','환자 화면에는 업데이트 창을 띄우지 않습니다. 지난 업데이트 내역은 설정에서 눌러야 펼쳐집니다.','처음 열 때 글자 크기를 바로 고릅니다. 글자를 크게 하면 설정이나 사용법 창의 위쪽과 닫기 단추가 화면 밖으로 잘리던 문제, 좁은 화면에서 표의 숫자가 겹치던 문제를 고쳤습니다.']],
  ['2.1.1','2026-12-26',['홈에서 뒤로가기를 누르면 앱이 닫히기 전에 늘 안내가 먼저 나옵니다. 앱을 열자마자 눌러도 나옵니다.','통증 기록의 문항마다 (필수)와 (선택)을 붙였습니다. 필수는 아픈 곳과 점수 두 가지입니다. 0점이면 아픈 곳은 고르지 않아도 됩니다.','삼성 인터넷으로 쓰는 폰에서는 설정에 크롬으로 옮기는 단추가 나옵니다. 크롬에서는 다크 모드여도 늘 밝게 보입니다.']],
  ['2.1.0','2026-12-26',['휴대폰의 뒤로가기를 누르면 앱이 닫히지 않고 바로 앞 화면으로 돌아갑니다. 홈에서는 한 번 더 눌러야 닫힙니다.','통증 탭의 느낌, 편해진 방법, 증상, 메모 칸이 늘 펼쳐져 있습니다. 전처럼 필요한 것만 고르면 됩니다.','휴대폰이 다크 모드여도 밝은 화면으로 나오게 했습니다. 삼성 인터넷에서 어둡게 보이면 크롬으로 열어 주세요.','다음부터는 앱을 켜 두어도 새 버전으로 저절로 바뀝니다. 적는 중이면 다 적을 때까지 기다립니다.']],
  ['2.0.0','2026-12-26',['Claude 계정이나 로그인 없이 링크만 누르면 열립니다. 환자용 링크와 치료사용 링크가 따로 있습니다.','홈 화면에 앱으로 깔 수 있고, 인터넷이 끊겨도 열어서 적을 수 있습니다.','기록은 암호로 바꿔 저장합니다. 링크를 가진 사람만 볼 수 있으니 다른 사람에게 보내지 마세요.','투석기 화면을 사진으로 읽는 기능은 빠졌습니다. 숫자를 직접 적어 주세요.']],
@@ -425,6 +426,9 @@ const canEx=()=>!S.use||S.own===true;
 /* 통증 기록은 환자만 씀: 함께 쓰는 일지의 주인(치료사)은 어느 화면 종류에서든 보기만 함. 주인인지 아직 모르거나 이 기기에만 저장하는 때는 막지 않음 */
 const pRO=()=>S.use&&S.own===true;
 const isTh=()=>S.pref.view==='auto'?canEx():S.pref.view==='th';
+/* 이 기기에 받아 둔 기록이 없고 저장소의 답도 아직 없음: '기록 없음'이라고 하면 안 되는 때 */
+const ld=()=>S.use&&S.mode!=='local'&&!S.loaded&&!Object.keys(S.days).some(k=>!hasPend(k));
+const ldT=()=>S.net?'불러오지 못함':'불러오는 중';
 const $=i=>document.getElementById(i);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -468,6 +472,10 @@ function saveLocal(){try{localStorage.setItem(LK,JSON.stringify({days:S.days,ex:
 const sidOk=x=>typeof x==='string'&&/^[A-Za-z0-9-]{1,12}$/.test(x)&&!/\d{5}/.test(x)&&x.replace(/\D/g,'').length<=6;
 function loadPref(){try{Object.assign(S.pref,JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){}}
 function loadDrafts(){try{const j=JSON.parse(localStorage.getItem(DK)||'{}');for(const k in j)if(j[k]?.v&&Date.now()-(j[k].ts||0)<14*864e5&&!S.drafts[k])S.drafts[k]=j[k]}catch(e){}}
+/* 소통과 운동 느낌에 적다 만 글: {talk 또는 'exn|날짜': {v, ts}}. 남기기를 누르면 지움 */
+const TXK='pd-pain-txt',TX=(()=>{const o={};try{const j=JSON.parse(localStorage.getItem(TXK)||'{}');for(const k in j)if(typeof j[k]?.v==='string'&&Date.now()-(j[k].ts||0)<14*864e5)o[k]=j[k]}catch(e){}return o})();
+const txK=id=>id==='talkIn'?'talk':'exn|'+S.date,txV=id=>TX[txK(id)]?.v||'';
+function txSet(id,v){if(v.trim())TX[txK(id)]={v,ts:Date.now()};else delete TX[txK(id)];try{localStorage.setItem(TXK,JSON.stringify(TX))}catch(e){}}
 function saveDrafts(){try{localStorage.setItem(DK,JSON.stringify(S.drafts))}catch(e){}}
 function savePref(){try{localStorage.setItem(PK,JSON.stringify(S.pref))}catch(e){}applyPref()}
 function applyPref(){document.body.style.zoom=S.pref.font;document.body.style.setProperty('--z',S.pref.font)}
@@ -562,7 +570,7 @@ function claimCfg(extra){for(const n of [CQ+'|?',cqKey()])try{const j=JSON.parse
  for(const c in extra||{})if(!qc[c])qc[c]={fail:0,...extra[c]};
  if(S.own===false&&qc.ex)delete qc.ex;
  for(const c of Object.keys(CNAME))persistCfg(c);showCfg()}
-function showCfg(){if(qc.ex)S.ex=structuredClone(qc.ex.body.items);const b=qc.set?.body;if(b?.concs)S.concs=b.concs;if(b?.tel)S.tel=b.tel;if(b?.sid!=null)S.sid=b.sid}
+function showCfg(){if(qc.ex)S.ex=structuredClone(qc.ex.body.items);const b=qc.set?.body;if(b?.concs)S.concs=b.concs;if(b?.tel)S.tel=b.tel;if(b?.sid!=null)S.sid=b.sid;if(b?.bk)S.bk=b.bk}
 function saveCfg(body){if(!S.use){saveLocal();return}qc.set={fail:0,at:Date.now(),body:{...(qc.set?.body||{}),...body}};persistCfg('set');flushCfg('set')}
 /* 운동 목록은 통째로 저장하므로, 내가 본 목록(bases)이 아니면 멈추고 어느 쪽을 쓸지 물음 */
 function saveEx(draft,base){if(!canEx())return;const items=exApply(draft);S.ex=items;if(!S.use){saveLocal();return}
@@ -632,13 +640,13 @@ let svWas='',svT=0;
 function sv(st){if(st==='saved'&&Object.keys(S.bad).length){svWas=st;$('sv').hidden=true;return}if(st===svWas)return;const was=svWas;svWas=st;clearTimeout(svT);const el=$('sv');if(st==='saved'&&was!=='busy'&&was!=='bad')return;
  el.className=st==='bad'?'bad':'';el.textContent=st==='busy'?'저장하는 중…':st==='bad'?'이 기기에만 보관 중':'저장됨';el.hidden=false;if(st==='saved')svT=setTimeout(()=>{el.hidden=true},1600)}
 function savedMsg(){if(S.use&&S.mode!=='wait'){const ks=pendKeys(),cs=Object.keys(qc);sv(ks.some(k=>q[k].fail)||cs.some(c=>qc[c].fail)||S.mode!=='db'&&ks.length?'bad':ks.length||cs.length?'busy':'saved')}
- if(S.mode==='wait'){stat('기록을 불러오는 중입니다. 지금 적어도 이 기기에 보관했다가 보냅니다.');return}if(S.net){stat(netTxt(),!pendKeys().some(k=>q[k].fail));return} /* 보내지 못한 기록이 있으면 아래 알림 하나만 보임 */if(hasPend(S.date)&&S.mode==='db'){stat(q[S.date].fail?'이 기기에 보관 중 · 아직 공유되지 않음':'저장하는 중…');return}const d=day(S.date);stat((S.mode==='db'?'함께 보는 기록 · ':'이 기기에만 저장 · ')+(d.at?`마지막 저장 ${when(d.at)} ${who(d.by)}`:'이 날은 아직 입력 없음'),S.use&&S.mode!=='db')}
+ if(S.mode==='wait'||ld()&&!S.net){stat('기록을 불러오는 중입니다. 지금 적어도 이 기기에 보관했다가 보냅니다.',S.slow);return}if(S.mode==='db'&&!S.loaded&&!S.net&&S.slow===2){stat('새로 적힌 기록을 아직 받는 중입니다. 조금만 기다려 주세요.',1);return}if(S.net){stat(netTxt(),!pendKeys().some(k=>q[k].fail));return} /* 보내지 못한 기록이 있으면 아래 알림 하나만 보임 */if(hasPend(S.date)&&S.mode==='db'){stat(q[S.date].fail?'이 기기에 보관 중 · 아직 공유되지 않음':'저장하는 중…');return}const d=day(S.date);stat((S.mode==='db'?'함께 보는 기록 · ':'이 기기에만 저장 · ')+(d.at?`마지막 저장 ${when(d.at)} ${who(d.by)}`:'이 날은 아직 입력 없음'),S.use&&S.mode!=='db')}
 /* S.net: 저장소와 주고받지 못하는 까닭('' 이면 연결됨) */
 const netTxt=()=>S.net==='link'||S.net==='no_project'?(S.own?'저장소가 막혀 있습니다. Firebase의 규칙이나 링크를 확인해 주세요. 적은 기록은 이 기기에 보관합니다.':'이 링크로는 이제 기록을 주고받을 수 없습니다. 치료사에게 새 링크를 받아 주세요. 적은 기록은 이 기기에 보관합니다.')
  :S.net==='quota_exceeded'?'오늘 쓸 수 있는 양을 다 썼습니다. 적은 기록은 이 기기에 보관했다가 하루 안에 자동으로 보냅니다.'
  :S.net==='bad_request'?'저장소와 주고받지 못했습니다. 앱을 닫았다가 다시 열어 주세요.'
  :Object.keys(S.days).length?'인터넷에 연결되지 않았습니다. 마지막으로 받은 기록을 보여 드립니다. 지금 적으면 연결될 때 보냅니다.':'인터넷에 연결되지 않아 기록을 불러오지 못했습니다. 지금 적으면 연결될 때 보냅니다.';
-function onNet(c){S.net=c;if(S.mode==='db'){savedMsg();if(!c)flushAll()}}
+function onNet(c){S.net=c;if(S.mode==='db'){savedMsg();if(!S.loaded)render();if(!c)flushAll()}}
 async function names(ids){if(!user?.profiles)return;const need=[...new Set(ids)].filter(i=>i&&!(i in S.names));if(!need.length)return;try{const ps=await user.profiles(need);for(const i of need)S.names[i]=ps?.[i]?.name||''}catch(e){}}
 
 /* ---------- 입력 양식 ---------- */
@@ -728,25 +736,34 @@ function otherDrafts(skip=dKey()){return Object.values(S.drafts).filter(d=>{if(d
 function lastEnt(sec,ok){for(const k of allKeys().filter(k=>k<=S.date).reverse()){const l=ents(k,sec).filter(e=>e.id!==S.sel[sec]&&ok(e));if(l.length)return{k,e:l[l.length-1]}}return null}
 const hasV=x=>x!=null&&x!=='';
 /* 오늘 할 일: [한 일인지, 이름, 덧붙일 말, 탭, 옮겨 갈 자리] */
-const GOTO={pd:'[data-sec=pd]',am:'[data-slot="아침"]',pm:'[data-slot="저녁"]',step:'[data-slot=step]',wt:'[data-slot=wt]',rev:'#rev',exaf:'#exAf'};
+const GOTO={yrev:'#rev',ypm:'[data-slot="저녁"]',pd:'[data-sec=pd]',am:'[data-slot="아침"]',pm:'[data-slot="저녁"]',step:'[data-slot=step]',wt:'[data-slot=wt]',rev:'#rev',exaf:'#exAf'};
+/* 어제 마저 적기 (환자 화면의 오늘 홈에만). 자정~새벽 4시에는 저녁 혈압과 하루 마무리를 어제 것으로 적게 하고, 그 뒤 오후 5시까지는 빠진 하루 마무리만 한 줄로 알림.
+   S.yO: 어제 하루 마무리를 펼쳐 둠. 앱을 막 쓰기 시작해 지난 7일에 기록이 없으면 묻지 않음 */
+const yd=()=>addD(today(),-1),night=()=>nowHM()<'04:00',revN=k=>['walk','act','med'].filter(f=>day(k).rev?.[f]).length;
+const yOn=()=>!isTh()&&S.date===today()&&nowHM()<'17:00'&&!ld()&&[1,2,3,4,5,6,7].some(i=>hasRec(addD(today(),-i)));
+const yRev=()=>yOn()&&(S.yO||night()&&revN(yd())<3);
+function yRows(){if(!yOn())return[];const y=yd(),n=revN(y),r=[];
+ if(night()&&!ents(y,'bp').some(e=>e.when==='저녁'&&hasV(e.s)))r.push([false,'어제 저녁 혈압',`${fmt(y)} 기록으로 저장`,'pd','ypm']);
+ if(n<3||S.yO)r.push([n===3,'어제 하루 마무리',fmt(y)+(n===3?' 기록함':n?` · 3개 중 ${n}개 답함`:' · 3가지'),'home','yrev']);return r}
 function todoCard(){if(S.date>today())return'';
  const isT=S.date===today(),bpv=w=>{const x=ents(S.date,'bp').filter(e=>e.when===w&&hasV(e.s)).pop();return x&&hasV(x.d)?`${x.s}/${x.d}`:''};
  const pd=ents(S.date,'pd').filter(e=>[e.uf,e.ufDay,e.drain0].some(hasV)).pop(),wt=ents(S.date,'hl').find(e=>hasV(e.wt)),pn=ents(S.date,'pain').filter(e=>!amBare(e)),ps=painDay(S.date),sv=painDay(S.date,'am'),ex=exPct(S.date)||0;
  const am=[['투석','pd',pd?(hasV(pd.uf)?`제수 ${pd.uf}`:'투석 기록함'):''],['혈압','am',bpv('아침')],['첫 디딤 통증','step',sv==null?'':`첫 디딤 ${sv}점`],['체중','wt',wt?wt.wt+'kg':'']],lf=am.filter(x=>!x[2]);
  const it=[[!lf.length,'아침 기록',!lf.length?am.map(x=>x[2]).join(' · '):lf.length===am.length?'투석, 혈압, 첫 디딤 통증, 체중':'남은 것: '+lf.map(x=>x[0]).join(', '),'pd',lf.length===am.length||!lf.length?'':lf[0][1]],
-  [pn.length>0,'통증',pn.length?(ps===0?'안 아픈 날':ps==null?'기록함':`${pn.length}번 기록 · ${S.pref.agg==='mean'?'평균':'가장 심할 때'} ${ps}점`):pRO()?'아직 기록 없음':'아플 때마다 적습니다','pain','']];
+  [pn.length>0,'통증',pn.length?(ps===0?'안 아픈 날':ps==null?'기록함':`${pn.length}번 기록 · ${S.pref.agg==='mean'?'평균':'가장 심할 때'} ${ps}점`):pRO()?ld()?ldT():'아직 기록 없음':'아플 때마다 적습니다','pain','']];
  const xp=exPv(S.date);
  if(exOnL(S.date).length)it.push([ex>=100,'운동',ex?`${ex}% 했습니다${xp?' · 운동 후 통증 '+xp:isT&&ex>=100?' · 운동 후 통증도 골라 주세요':''}`:day(S.date).rev?.skip?'쉼: '+day(S.date).rev.skip:`${exOnL(S.date).length}가지`,'ex',isT&&ex>=100&&!xp?'exaf':'']);
  const pm=bpv('저녁'),rv=['walk','act','med'].filter(f=>day(S.date).rev?.[f]).length;
- it.push([!!pm,'저녁 혈압',pm,'pd','pm'],[rv===3,'하루 마무리',rv?`3개 중 ${rv}개 답함`:'자기 전에 3가지','home','rev']);
- const left=it.filter(x=>!x[0]).length;
- return `<section class="card"><div class="hd"><h2>${isT?(isTh()?'오늘 기록':'오늘 할 일'):dt()+' 기록'}</h2><span class="small">${left?left+'가지 남음':'모두 마쳤습니다'}</span></div>
+ const Y=yRows(),nt=yOn()&&night(); /* 새벽에는 오늘 저녁 것을 아직 묻지 않음(어제 것을 오늘 칸에 적지 않게) */
+ if(!nt||pm)it.push([!!pm,'저녁 혈압',pm,'pd','pm']);if(!nt||rv)it.push([rv===3,'하루 마무리',rv?`3개 중 ${rv}개 답함`:'자기 전에 3가지','home','rev']);
+ const left=it.filter(x=>!x[0]).length;nt?it.unshift(...Y):it.push(...Y);
+ return `<section class="card"><div class="hd"><h2>${isT?(isTh()?'오늘 기록':'오늘 할 일'):dt()+' 기록'}</h2><span class="small">${ld()?ldT():left?left+'가지 남음':'모두 마쳤습니다'}</span></div>
  <div class="todo">${it.map(([ok,l,t,tab,to])=>`<button class="${ok?'dn1':''}" data-todo="${tab}" data-to="${to}"><i class="st" aria-hidden="true"><i class="tk"></i></i><span>${l}${t?`<small>${esc(t)}</small>`:''}<span class="vh">${ok?' 마침':' 아직'}</span></span><i class="cv" aria-hidden="true"></i></button>`).join('')}</div></section>`}
 /* 홈 맨 위: 그날 통증, 7일 막대, 기록 단추 */
 function wk7(){const L=[...Array(7)].map((_,i)=>addD(S.date,i-6));
  return `<div class="w7" role="img" aria-label="${L.map(k=>`${fmt(k)} ${painDay(k)==null?'기록 없음':painDay(k)+'점'}`).join(', ')}">${L.map(k=>{const x=painDay(k);return `<div class="${x==null?'nd':''}${k===S.date?' now':''}"><i style="${x==null?'':`height:${Math.max(8,x*10)}%;background:${nrsCol(x)}`}"></i><span>${DOW[parse(k).getDay()]}</span></div>`}).join('')}</div>`}
 function hero(){const fut=S.date>today(),isT=S.date===today(),l=ents(S.date,'pain'),x=painDay(S.date),n=l.find(e=>e.none),hurt=l.some(e=>pScore(e)>0);
- const v=fut?'<p class="hv t">아직 오지 않은 날</p>':x==null?'<p class="hv t">기록 없음</p>':x===0&&!l.every(amBare)?'<p class="hv t">안 아픈 날</p>':`<p class="hv"><b>${x}</b>점</p>`;
+ const v=fut?'<p class="hv t">아직 오지 않은 날</p>':x==null?`<p class="hv t">${ld()?ldT():'기록 없음'}</p>`:x===0&&!l.every(amBare)?'<p class="hv t">안 아픈 날</p>':`<p class="hv"><b>${x}</b>점</p>`;
  return `<section class="card hero"><div class="ht"><div><h2>${dt()} 통증</h2>${v}</div>${wk7()}</div>
  ${fut?'':pRO()?'<p class="small">통증 기록은 환자분만 적을 수 있습니다.</p>':`<div class="hb"><button class="btn hp" data-go="newpain">${hasDraft()?'쓰던 통증 기록 이어쓰기':'통증 기록하기'}</button>${hurt||n?'':'<button class="btn l" id="pNone">안 아팠어요</button>'}</div>${n&&!hurt?`<p class="hn"><i class="tk" aria-hidden="true"></i>안 아픈 날로 기록했습니다<button class="lnk" data-undonone="${esc(n.id)}">취소</button></p>`:''}`}</section>`}
 function ckList(f,list,o={}){const v=S.pdr.v,cur=v[f];
@@ -787,7 +804,7 @@ function vPainRO(){const L=ents(S.date,'pain'),on=S.sel.pain,c={};for(const e of
  for(const k of allKeys().filter(k=>k<S.date).reverse()){for(const e of ents(k,'pain').reverse())past.push({k,e});if(past.length>=10)break}
  const rec=e=>{const s=pScore(e);return `<article class="rec${on===e.id?' on':''}" data-rec="${esc(e.id)}"><div class="rs" style="background:${s>7?'var(--painD);color:#fff':s>0?nrsCol(s):'#e6f3f5'}">${s??'–'}<small>점</small></div><div class="rh"><b>${esc(e.t||'시간 없음')}</b><p>${e.none?'안 아픔':esc((COLS.pain[1].find(c=>c[0]==='부위')||[0,()=>''])[1](e)||'부위 없음')}</p></div>${e.none?'':(D=>D.length?`<dl>${D.map(([l,v])=>`<dt>${l}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'')(COLS.pain[1].slice(1).filter(c=>!['부위','점수'].includes(c[0])).map(([l,f])=>[l,f(e)]).filter(x=>hasV(x[1])))}</article>`};
  return `<section class="card" data-sec="pain"><div class="hd"><h2>${dt()} 통증</h2>${monthBtn('pain')}</div>
- ${L.length?Object.keys(c).length?`<div class="bm ro"><div>${L.map(rec).join('')}</div>${bodySvg([],heat,'번')}</div>`:L.map(rec).join(''):'<p class="none">이 날은 통증 기록이 없습니다.</p>'}
+ ${L.length?Object.keys(c).length?`<div class="bm ro"><div>${L.map(rec).join('')}</div>${bodySvg([],heat,'번')}</div>`:L.map(rec).join(''):`<p class="none">${ld()?ldT():'이 날은 통증 기록이 없습니다.'}</p>`}
  <p class="small">통증 기록은 환자분만 적고 고칠 수 있습니다.</p></section>${stripCard()}
  ${past.length?`<section class="card"><h2>그 전 기록</h2><div class="lk">${past.slice(0,10).map(({k,e})=>`<button data-dr="${esc(k+'|'+e.id)}"><span>${fmt(k)} ${esc(e.t||'')}<small>${esc(e.none?'안 아픔':(e.sites||[]).map(sname).join(', ')||pSits(e).map(x=>NSH[x]).filter(Boolean).join(', ')||'부위 없음')}</small></span><span class="sc">${pScore(e)??'–'}점</span></button>`).join('')}</div></section>`:''}`}
 function vPain(){if(pRO())return vPainRO();
@@ -831,9 +848,9 @@ function vPain(){if(pRO())return vPainRO();
  <section class="card sc1">${sosBtn()}</section>`}
 /* 0~10 점수판. f: score(통증 기록) 또는 am(첫 디딤) */
 const nrsPad=(f,v,l)=>`<div class="nrs">${[...Array(11)].map((_,i)=>`<button data-${f}="${i}" aria-pressed="${v===i}" style="background:${v===i?selCol(i):padCol(i)}" aria-label="${l} ${i}점">${i}</button>`).join('')}</div><div class="ends"><span>0 안 아픔</span><span>10 가장 심한 통증</span></div>`;
-function stripCard(){const last=[...Array(14)].map((_,i)=>addD(baseD(),i-13)),v=ks=>valsOf(ks,k=>painDay(k)),a=v(last.slice(0,7)),b=v(last.slice(7)),d=a.length>2&&b.length>2?r1(r1(avg(b))-r1(avg(a))):null;
+function stripCard(){const last=[...Array(14)].map((_,i)=>addD(baseD(),i-13)),w7=[...Array(14)].map((_,i)=>addD(fullD(),i-13)),v=ks=>valsOf(ks,k=>painDay(k)),a=v(w7.slice(0,7)),b=v(w7.slice(7)),d=a.length>2&&b.length>2?r1(r1(avg(b))-r1(avg(a))):null;
  return `<section class="card"><div class="hd"><h2>최근 14일 통증</h2>${isTh()&&S.tab!=='pain'?monthBtn('pain'):''}</div>
- ${b.length?`<div class="hvr"><p class="hv"><b>${r1(avg(b))}</b>점</p><p class="small">최근 7일 평균${d==null?'':d===0?'<br>그 전 7일과 같습니다':`<br>그 전 7일보다 ${Math.abs(d)}점 ${d<0?'낮습니다':'높습니다'}`}</p></div>`:''}
+ ${b.length?`<div class="hvr"><p class="hv"><b>${r1(avg(b))}</b>점</p><p class="small">${fullD()<baseD()?'어제까지 7일':'최근 7일'} 평균${d==null?'':d===0?'<br>그 전 7일과 같습니다':`<br>그 전 7일보다 ${Math.abs(d)}점 ${d<0?'낮습니다':'높습니다'}`}</p></div>`:''}
  <div class="strip" role="img" aria-label="${last.map(k=>`${fmt(k)} ${painDay(k)??'기록 없음'}`).join(', ')}">${last.map((k,i)=>{const x=painDay(k);return `<div class="${x==null?'nd':''}"><b>${x??''}</b><i style="${x==null?'':`height:${Math.max(6,x*8)}%;background:${nrsCol(x)}`}"></i><span>${i%2?parse(k).getDate():''}</span></div>`}).join('')}</div>
  <p class="small">막대는 그날의 ${S.pref.agg==='mean'?'평균':'가장 심한'} 점수입니다.</p></section>`}
 /* ---------- 하루 마무리: days.rev = {walk, act, med, medW, skip, exP} 하루에 하나. exP(운동 후 통증)는 운동 탭에서 물음 ---------- */
@@ -842,12 +859,13 @@ const exA=(k,id)=>{const d=day(k),a=[...(d.ex?.[id]||[])],c=d.exC?.[id];if(isObj
 const exDone=k=>[...new Set([...Object.keys(day(k).ex||{}),...Object.keys(day(k).exC||{})])].reduce((n,id)=>n+exA(k,id).filter(Boolean).length,0);
 /* 운동 후 통증. 운동 체크가 하나도 없는 날의 답은 쓰지 않음 */
 const exPv=k=>exDone(k)>0?day(k).rev?.exP||null:null;
-const revQ=(f,t,list)=>{const r=day(S.date).rev||{};return `<h3>${t}</h3><div class="opt" style="--n:${colN(list)}" role="group" aria-label="${t}">${list.map(v=>`<button class="chip" data-rev="${f}" data-v="${esc(v)}" aria-pressed="${r[f]===v}">${esc(v)}</button>`).join('')}</div>`};
-function revCard(){if(S.date>today())return'';const r=day(S.date).rev||{},q=revQ;
- return `<section class="card" data-to-rev="1" id="rev"><div class="hd"><h2>하루 마무리</h2>${monthBtn('rev')}</div>
+const revQ=(f,t,list,k=S.date)=>{const r=day(k).rev||{};return `<h3>${t}</h3><div class="opt" style="--n:${colN(list)}" role="group" aria-label="${t}">${list.map(v=>`<button class="chip" data-rev="${f}" data-v="${esc(v)}" aria-pressed="${r[f]===v}">${esc(v)}</button>`).join('')}</div>`};
+/* k: 적을 날짜. 어제 것을 오늘 홈에서 적을 때는 S.date와 다름 */
+function revCard(k=S.date){if(k>today())return'';const r=day(k).rev||{},q=(f,t,l)=>revQ(f,t,l,k),y=k!==S.date;
+ return `<section class="card" data-to-rev="1" id="rev" data-rd="${k}"><div class="hd"><h2>${y?'어제 ':''}하루 마무리</h2>${y?'':monthBtn('rev')}</div>${y?`<p class="hint">${fmtL(k)} 기록으로 저장합니다.</p>`:''}
  ${q('walk','쉬지 않고 가장 오래 걸은 시간',WALKR)}${q('act','평소보다 얼마나 움직였나요?',ACTR)}${q('med','진통제를 먹었나요?',MEDR)}
  ${r.med==='먹음'?`<label class="f" style="margin-top:10px"><span>약 이름과 먹은 시간 (선택)</span><input type="text" data-revt="medW" value="${esc(r.medW||'')}" placeholder="예: 타이레놀 1알, 오후 3시"></label>`:''}
- ${exOnL(S.date).length&&!exDone(S.date)?q('skip','운동을 쉬었다면 이유는?',SKIPR):''}</section>`}
+ ${exOnL(k).length&&!exDone(k)?q('skip','운동을 쉬었다면 이유는?',SKIPR):''}</section>`}
 function pSet(f,val){if(pRO())return;const d=pDraft();if(!d.dirty&&f!=='t'&&!S.sel.pain&&S.date===today())d.v.t=nowHM();d.v[f]=val;d.dirty=true;d.ts=Date.now();S.drafts[d.key]=d;saveDrafts();S.pflash=''}
 function pNoneNow(){if(pRO())return;const has=day(S.date).painE?.none!==undefined;
  saveEnt('pain',{id:has?'none'+Date.now().toString(36):'none',t:S.date===today()?nowHM():'',score:0,none:true,at:Date.now(),by:S.me||null});render()}
@@ -876,7 +894,7 @@ const wtEnt=()=>{if(S.sel.wt==='new')return null;const l=wtL();return l.find(e=>
 const entAt=(sec,el)=>{const w=slotOf(el);return w==='wt'?wtEnt():w&&w!=='x'?slotEnt(w):ent(sec)};
 const bpIn=(e,w)=>`<div class="bp">${[['s','위 혈압'],['d','아래 혈압'],['p','맥박']].map(([x,l])=>`<label class="f"><span>${l}</span><input id="f-bp-${w}-${x}" data-f="${x}" type="number" inputmode="numeric" value="${esc(badV('bp',x,w)??e?.[x]??'')}"></label>`).join('')}${['s','d','p'].map(f=>oddSlot('bp',f,e,w)).join('')}</div>`;
 const bpSum=x=>[x.when,(x.s||x.d)?`${x.s??''}/${x.d??''}`:''].filter(Boolean).join(' ');
-const bpSlot=w=>{const e=slotEnt(w);return `<div class="slot" data-slot="${w}"><div class="sh"><b>${w} 혈압</b>${e?`<input type="time" data-f="t" aria-label="${w} 혈압 잰 시간" value="${esc(e.t??'')}"><button class="chip mini" data-delslot="${w}" aria-label="${w} 혈압 지우기">지우기</button>`:''}</div>${bpIn(e,w)}${e?.memo?`<label class="f" style="margin-top:8px"><span>메모</span><input type="text" data-f="memo" value="${esc(e.memo)}"></label>`:''}</div>`};
+const bpSlot=w=>{const e=slotEnt(w);return `<div class="slot" data-slot="${w}"><div class="sh"><b>${w} 혈압</b>${e?`<input type="time" data-f="t" aria-label="${w} 혈압 잰 시간" value="${esc(e.t??'')}"><button class="chip mini" data-delslot="${w}" aria-label="${w} 혈압 지우기">지우기</button>`:''}</div>${w==='저녁'&&!e&&S.date===today()&&night()?`<p class="hint">자정이 지났습니다. 어젯밤에 잰 혈압은 어제 기록에 적어 주세요.</p><button class="btn l" data-todo="pd" data-to="ypm" style="margin:10px 0 16px">어제 ${fmt(yd())} 기록에 적기</button>`:''}${bpIn(e,w)}${e?.memo?`<label class="f" style="margin-top:8px"><span>메모</span><input type="text" data-f="memo" value="${esc(e.memo)}"></label>`:''}</div>`};
 function bpMore(){const X=bpX();if(S.sel.bp&&!X.some(e=>e.id===S.sel.bp))delete S.sel.bp;const xe=ent('bp'),open=S.bpXO||!!xe;
  return `<div class="slot" data-slot="x">${X.length||open?`<div class="sh"><b>다른 때 잰 혈압</b></div>${entBar('bp',bpSum,X)}`:'<button class="btn l wide" id="bpXgo">다른 때 잰 혈압 적기</button>'}
  ${open?`${xe&&!xe.when?`<p class="ql">언제 쟀나요?</p>${one('bp','when',['아침','저녁','기타'])}`:''}<div style="margin-top:8px">${bpIn(xe,'x')}</div><div style="margin-top:10px">${field('bp','memo','메모',{t:'text',ph:'예: 어지러울 때 잼'})}</div>${entFoot('bp')}`:''}</div>`}
@@ -962,7 +980,7 @@ function vEx(){
  ${tot&&!dn&&!fut?revQ('skip','운동을 쉬었다면 이유는?',SKIPR):''}</section>
  <section class="card" id="exAf"><h2>운동하고 나서</h2>
  ${dn&&!fut?(pRO()?`<h3>통증은 어떻게 되었나요?</h3><p>${xp?`<b>${esc(xp)}</b>`:'아직 답이 없습니다.'} <span class="small">환자분만 답할 수 있습니다.</span></p>`:revQ('exP','통증은 어떻게 되었나요?',EXPR))+(!pRO()&&xp==='늘었음'?'<div class="ok">많이 아프면 쉬세요. 다음 운동을 하기 전에 치료사에게 알려 주세요.</div>':''):''}
- <label class="f" style="margin-top:14px"><span>느낀 점 (선택)</span><textarea id="exnIn" rows="2" placeholder="예: 앉았다 일어나기가 힘들었음"></textarea></label><div class="row" style="margin-top:10px"><button class="btn" id="exnGo">남기기</button></div>
+ <label class="f" style="margin-top:14px"><span>느낀 점 (선택)</span><textarea id="exnIn" rows="2" placeholder="예: 앉았다 일어나기가 힘들었음">${esc(txV('exnIn'))}</textarea></label><div class="row" style="margin-top:10px"><button class="btn" id="exnGo">남기기</button></div>
  ${notes.map(n=>`<div class="note"><div class="who"><b>${esc(n.t||'시간 없음')}</b> · ${esc(who(n.by)||'')} <button class="chip mini" data-delexn="${esc(n.id)}">지우기</button></div><p>${esc(n.text)}</p></div>`).join('')}</section>
  <section class="card"><button class="btn l more" id="exTg" style="margin-top:0" aria-expanded="${open}"><span>3주 운동표 ${open?'접기':'보기'}</span><i class="cv ${open?'u':'d'}" aria-hidden="true"></i></button>
  ${open?`<p class="hint" style="margin-top:12px">좌우로 밀면 지난주와 다음 주가 나옵니다.</p>
@@ -996,6 +1014,8 @@ function pear(a,b){const n=a.length;if(n<3)return null;const ma=avg(a),mb=avg(b)
 function rank(a){const idx=a.map((v,i)=>[v,i]).sort((x,y)=>x[0]-y[0]);const r=Array(a.length);for(let i=0;i<idx.length;){let j=i;while(j+1<idx.length&&idx[j+1][0]===idx[i][0])j++;const rr=(i+j)/2+1;for(let k=i;k<=j;k++)r[idx[k][1]]=rr;i=j+1}return r}
 /* 기준일: 맨 위에서 고른 날짜. 추이 탭의 모든 계산은 이 날짜까지의 기록만 씀 */
 const baseD=()=>S.date>today()?today():S.date;
+/* 평균을 낼 때의 마지막 날: 오늘은 아직 다 적지 않아(아침 점수만 있으면 낮게 나옴) 어제까지만 씀 */
+const fullD=()=>S.date>=today()?addD(today(),-1):S.date;
 const PER=[['d','30일'],['w','12주'],['m','12개월'],['a','전체'],['c','직접']];
 const dayN=k=>Math.round(parse(k)/864e5),spanD=(a,b)=>dayN(b)-dayN(a)+1;
 const hasRec=k=>Object.keys(SECS).some(s=>ents(k,s).length)||exDone(k)>0||ents(k,'rev').length>0;
@@ -1052,14 +1072,14 @@ function cmpTable(A,B,la,lb){
  const no=rows.filter(r=>r[1]==='–'&&r[2]==='–').map(r=>r[0].replace(/<small>.*$/,'').replace(/ \(.*/,''));
  return `<table class="wk"><thead><tr><th>항목</th><th>${la}</th><th>${lb}</th><th>변화</th></tr></thead><tbody>${rows.filter(r=>r[1]!=='–'||r[2]!=='–').map(([l,a,b,d])=>`<tr><td>${l}</td><td>${a}</td><td>${b}</td><td>${d}</td></tr>`).join('')}</tbody></table>${no.length?`<p class="small">두 기간 모두 기록 없음: ${no.join(', ')}</p>`:''}${mis||wp.x?`<p class="small">${mis?`두 기간의 체중은 잰 상태가 ${wa.b&&wb.b?'달라서':'다르거나 적혀 있지 않아서'} 비교하지 않았습니다.`:wtNote(wp)}</p>`:''}`}
 function weekCard(){
- const b0=baseD(),B=[...Array(7)].map((_,i)=>addD(b0,i-6)),A=B.map(k=>addD(k,-7)),li=[];
- const dg=B.flatMap(k=>dangers(k).map(x=>`${fmt(k)} ${x.fl.map(esc).join(', ')}`));if(dg.length)li.push(`<b class="redt">위험 증상:</b> ${dg.join(' / ')}`);
+ const b0=fullD(),B=[...Array(7)].map((_,i)=>addD(b0,i-6)),A=B.map(k=>addD(k,-7)),li=[],tdy=b0<baseD();
+ const dg=[...B,...(tdy?[baseD()]:[])].flatMap(k=>dangers(k).map(x=>`${fmt(k)} ${x.fl.map(esc).join(', ')}`));if(dg.length)li.push(`<b class="redt">위험 증상:</b> ${dg.join(' / ')}`);
  const st=ks=>new Set(ks.flatMap(k=>ents(k,'pain').flatMap(e=>e.sites||[]))),sa=st(A),nw=[...st(B)].filter(x=>!sa.has(x));if(sa.size&&nw.length)li.push(`그 전 7일에 없던 아픈 곳: ${nw.map(sname).map(esc).join(', ')}`);
  const sk={};for(const k of B){const r=day(k).rev?.skip;if(r&&!exDone(k))sk[r]=(sk[r]||0)+1}if(Object.keys(sk).length)li.push(`운동을 쉰 이유: ${Object.entries(sk).map(([r,n])=>`${esc(r)} ${n}일`).join(', ')}`);
  const xu=B.filter(k=>exPv(k)==='늘었음');if(xu.length)li.push(`운동 후 통증이 늘어난 날: ${xu.map(fmt).join(', ')}`);
  if(B.some(k=>exDone(k))){const low=S.ex.map(e=>{let t=0,c=0;for(const k of B)if(exOn(e,k)){const n=nAt(e,k);t+=n;c+=exA(k,e.id).slice(0,n).filter(Boolean).length}return{e,t,c}}).filter(x=>x.t&&!x.e.to&&x.c/x.t<.5).sort((x,y)=>x.c/x.t-y.c/y.t).slice(0,3);if(low.length)li.push(`적게 한 운동: ${low.map(x=>`${esc(x.e.name)} (${x.c}/${x.t}칸)`).join(', ')}`)}
- return `<section class="card"><h2>최근 7일 요약</h2><p class="hint">${fmt(B[0])}~${fmt(B[6])}, 기록한 날의 평균입니다. 3일 이상 적어야 변화를 보여 줍니다.</p>
- ${cmpTable(A,B,'전 7일','최근 7일')}${li.length?`<ul class="wl">${li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</section>`}
+ return `<section class="card"><h2>최근 7일 요약</h2><p class="hint">${fmt(B[0])}~${fmt(B[6])}, 기록한 날의 평균입니다. ${tdy?'오늘은 아직 다 적지 않아 뺐습니다. ':''}3일 이상 적어야 변화를 보여 줍니다.</p>
+ ${[...A,...B].some(hasRec)?cmpTable(A,B,'전 7일','최근 7일'):`<p class="small">${ld()?ldT():'이 기간에는 기록이 없습니다.'}</p>`}${li.length?`<ul class="wl">${li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</section>`}
 /* 치료를 바꾼 날: days.chgE = {id:{text,kind,at,by}}. kind는 1.18.0부터(CHK의 키). 그 전 기록에는 없어서 고르게 함 */
 const CHK=[['fill','투석액 주입량'],['pd','그 밖의 투석 처방'],['med','약'],['ex','운동'],['inj','주사·시술'],['etc','기타']],CHP={fill:'예: 2,000에서 1,500으로 줄임',pd:'예: 농도를 1.36으로 바꿈',med:'예: 진통제를 새로 시작함',ex:'예: 걷기 하루 2번으로 늘림',inj:'예: 허리 주사'};
 const chgOpt=(cur,cid)=>`<div class="opt" style="--n:2">${CHK.map(([v,l])=>`<button class="chip" data-chgk="${v}" ${cid?`data-cid="${esc(cid)}"`:''} aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
@@ -1069,10 +1089,10 @@ function chgVerdict(a,b){const na=a.length,nb=b.length;if(na<5||nb<5)return`아�
  const m=Math.abs(d)<.05?'평균 통증이 같습니다.':`평균 통증이 <b>${r1(Math.abs(d))}점 ${d<0?'줄었습니다':'늘었습니다'}</b>${x>0?` (${Math.round(Math.abs(d)/x*100)}%)`:''}.`;
  return m+' '+(na<10||nb<10?'앞뒤로 10일이 안 되어 참고만 하세요.':big?(d<0?'<b>의미 있게 줄어든 크기입니다.</b>':'<b class="redt">의미 있게 늘어난 크기입니다. 바꾼 내용을 다시 살펴보세요.</b>'):'뚜렷한 차이라고 보기는 어렵습니다.')}
 function chgCard(){
- const b0=baseD(),L=chgs().filter(x=>x.k<=b0),c=L.find(x=>x.k+'|'+x.id===S.chg)||L[0];let body='';
- if(c){const A=[...Array(14)].map((_,i)=>addD(c.k,i-14)),B=[...Array(14)].map((_,i)=>addD(c.k,i)).filter(k=>k<=b0),near=L.filter(x=>x!==c&&x.k!==c.k&&x.k>=A[0]&&x.k<=addD(c.k,13)),same=L.filter(x=>x!==c&&x.k===c.k);const cd=S.confirmDel==='chg';
+ const b0=baseD(),f0=fullD(),L=chgs().filter(x=>x.k<=b0),c=L.find(x=>x.k+'|'+x.id===S.chg)||L[0];let body='';
+ if(c){const A=[...Array(14)].map((_,i)=>addD(c.k,i-14)),B=[...Array(14)].map((_,i)=>addD(c.k,i)).filter(k=>k<=f0),nth=spanD(c.k,b0),near=L.filter(x=>x!==c&&x.k!==c.k&&x.k>=A[0]&&x.k<=addD(c.k,13)),same=L.filter(x=>x!==c&&x.k===c.k);const cd=S.confirmDel==='chg';
   body=`<div class="ents" role="group" aria-label="치료를 바꾼 날">${L.map(x=>`<button class="ent" data-chg="${esc(x.k+'|'+x.id)}" aria-pressed="${x===c}">${fmt(x.k)}<small>${esc(x.text.length>16?x.text.slice(0,16)+'…':x.text)}</small></button>`).join('')}</div>
-  <div class="ok">${[fmt(c.k),lab(CHK,c.kind),esc(c.text)].filter(Boolean).join(' · ')}</div>${lab(CHK,c.kind)?'':`<p class="ql">무엇을 바꾼 것인가요?</p>${chgOpt('',c.k+'|'+c.id)}`}<p style="margin-top:16px">${chgVerdict(valsOf(A,k=>painDay(k)),valsOf(B,k=>painDay(k)))}${B.length<14?` 바꾼 뒤 ${B.length}일째입니다.`:''}</p>
+  <div class="ok">${[fmt(c.k),lab(CHK,c.kind),esc(c.text)].filter(Boolean).join(' · ')}</div>${lab(CHK,c.kind)?'':`<p class="ql">무엇을 바꾼 것인가요?</p>${chgOpt('',c.k+'|'+c.id)}`}<p style="margin-top:16px">${chgVerdict(valsOf(A,k=>painDay(k)),valsOf(B,k=>painDay(k)))}${nth<14?` 바꾼 뒤 ${nth}일째입니다.`:''}${f0<b0&&nth<=14?' 오늘은 아직 다 적지 않아 뺐습니다.':''}</p>
   ${cmpTable(A,B,'전 14일','후 14일')}
   ${near.length||same.length?`<p class="small">${[...same,...near].map(x=>fmt(x.k)+' '+esc(x.text)).join(', ')}도 같은 기간에 바뀌어서, 무엇 때문인지 나누기 어렵습니다.</p>`:''}
   <p class="small">저절로 좋아지거나 나빠지는 때와 겹칠 수 있어, 바꾼 내용의 효과라고 단정할 수는 없습니다.</p>
@@ -1091,7 +1111,7 @@ function vTrend(){
  const rg=range(),pk=periodKeys(),perL=perName(),recN=pk.filter(hasRec).length,b0=baseD();
  const od=pk.flatMap(k=>Object.keys(RNG).flatMap(s=>ents(k,s).flatMap(e=>odds(s,k,e).map(([f])=>({k,s,e,f}))))).reverse();
  S.wtP=wtPick(pk);
- const cors=MET.filter(m=>!m[3]).map(([id,l,fn])=>{const a=[],b=[],t=[];for(const k of pk){const p=tval(k),m=fn(k);if(p!=null&&m!=null){a.push(p);b.push(m);t.push(dayN(k))}}const flat=x=>new Set(x).size===1,g=a.length>=MINN?assoc(a,b,t):{r:null};return{id,l,n:a.length,r:g.r,sig:g.sig,same:a.length>=5&&flat(b)?'값이 늘 같아 비교 불가':a.length>=MINN&&flat(a)?'통증이 늘 같아 비교 불가':''}}).sort((x,y)=>(y.r==null?-1:Math.abs(y.r))-(x.r==null?-1:Math.abs(x.r)));
+ const cors=MET.filter(m=>!m[3]).map(([id,l,fn])=>{const a=[],b=[],t=[];for(const k of pk){if(k>=today())continue;const p=tval(k),m=fn(k);if(p!=null&&m!=null){a.push(p);b.push(m);t.push(dayN(k))}}const flat=x=>new Set(x).size===1,g=a.length>=MINN?assoc(a,b,t):{r:null};return{id,l,n:a.length,r:g.r,sig:g.sig,same:a.length>=5&&flat(b)?'값이 늘 같아 비교 불가':a.length>=MINN&&flat(a)?'통증이 늘 같아 비교 불가':''}}).sort((x,y)=>(y.r==null?-1:Math.abs(y.r))-(x.r==null?-1:Math.abs(x.r)));
  const fewer=cors.every(c=>c.n<SOLID)&&S.period!=='a'&&allKeys().some(k=>k<rg.from&&hasRec(k));
  const sit=NRS.map(([c,l])=>{const v=pk.map(k=>c==='am'&&amV(k)===0?null:painDay(k,c)).filter(x=>x!=null);return{l,n:v.length,m:v.length?Math.round(avg(v)*10)/10:null}});
  const painDays=pk.filter(k=>ents(k,'pain').some(e=>!amBare(e))),amOn=pk.some(k=>amV(k)!=null);const heat={};
@@ -1145,7 +1165,7 @@ function vTrend(){
  </section>
  <section class="card"><h2>통증과 얼마나 같이 움직였나</h2>
  <p class="hint">오른쪽으로 길면 수치가 높은 날 통증도 컸고, 왼쪽으로 길면 반대입니다. 원인이라는 뜻은 아닙니다.</p>
- <details class="why"><summary>어떻게 계산했나요?</summary><p>하루 통증과 각 수치의 순위 상관계수(스피어만 r)입니다. 함께 적은 날이 14일 이상이면 보여 주고, 30일까지는 <b>더 지켜볼 것</b>으로 둡니다.</p><p>며칠씩 이어지는 값이나 서서히 변해 온 흐름만으로도 관련 있어 보일 수 있습니다. 이를 빼고도 남을 때만 <b>약함·중간·강함</b>으로 적고, 나머지는 <b>우연일 수 있음</b>으로 적습니다. 관련이 없다는 뜻이 아니라 아직 가려낼 수 없다는 뜻입니다.</p></details>${fewer?'<p><button class="btn l" data-per="a">전체 기록으로 보기</button></p>':''}${od.length?`<div class="oq" style="margin:0 0 12px"><div><b>확인이 필요한 숫자 ${od.length}개는 계산에서 뺐습니다</b><div class="small">누르면 그 기록으로 갑니다.</div></div><div class="row">${od.slice(0,6).map(x=>`<button class="btn o" data-oddgo="${esc([x.k,x.s,x.e.id].join('|'))}">${fmt(x.k)} ${RNG[x.s][x.f][2]} ${esc(x.e[x.f])}</button>`).join('')}</div></div>`:''}
+ <details class="why"><summary>어떻게 계산했나요?</summary><p>하루 통증과 각 수치의 순위 상관계수(스피어만 r)입니다. 함께 적은 날이 14일 이상이면 보여 주고(아직 끝나지 않은 오늘은 뺍니다), 30일까지는 <b>더 지켜볼 것</b>으로 둡니다.</p><p>며칠씩 이어지는 값이나 서서히 변해 온 흐름만으로도 관련 있어 보일 수 있습니다. 이를 빼고도 남을 때만 <b>약함·중간·강함</b>으로 적고, 나머지는 <b>우연일 수 있음</b>으로 적습니다. 관련이 없다는 뜻이 아니라 아직 가려낼 수 없다는 뜻입니다.</p></details>${fewer?'<p><button class="btn l" data-per="a">전체 기록으로 보기</button></p>':''}${od.length?`<div class="oq" style="margin:0 0 12px"><div><b>확인이 필요한 숫자 ${od.length}개는 계산에서 뺐습니다</b><div class="small">누르면 그 기록으로 갑니다.</div></div><div class="row">${od.slice(0,6).map(x=>`<button class="btn o" data-oddgo="${esc([x.k,x.s,x.e.id].join('|'))}">${fmt(x.k)} ${RNG[x.s][x.f][2]} ${esc(x.e[x.f])}</button>`).join('')}</div></div>`:''}
  ${wtNote(S.wtP)?`<p class="small">${wtNote(S.wtP)}</p>`:''}
  ${corM.map(corB).join('')}
  ${corR.length||corU.length?fold('cor',`나머지 수치 ${corR.length+corU.length}개`):''}
@@ -1173,13 +1193,13 @@ const ro=new ResizeObserver(()=>draw());
 const hasDraft=()=>{const d=S.drafts[S.date+'|'];return !!d&&(d.v.score!=null||(d.v.sites||[]).length>0||(d.v.sits||[]).length>0||moreN(d.v)>0)};
 const lk=(go,t,s)=>`<button data-go="${go}"><span>${t}${s?`<small>${s}</small>`:''}</span><i class="cv" aria-hidden="true"></i></button>`;
 function noteCard(){const l=noteAll()[0];
- return `<section class="card"><div class="hd"><h2>${isTh()?'환자분과':'치료사와'} 주고받은 말</h2></div>${l?`<div class="nt1"><div class="small"><b>${esc(who(l.by)||'이름 없음')}</b> · ${when(l.at)}</div><p>${esc(l.text)}</p></div>`:''}<button class="btn l wide" data-go="talk">${l?'모두 보고 답하기':'말 남기기'}</button></section>`}
+ return `<section class="card"><div class="hd"><h2>${isTh()?'환자분과':'치료사와'} 주고받은 말</h2></div>${l?`<div class="nt1"><div class="small"><b>${esc(who(l.by)||'이름 없음')}</b> · ${when(l.at)}</div><p>${esc(l.text)}</p></div>`:''}<button class="btn l wide" data-go="talk">${TX.talk?'쓰던 말 이어쓰기':l?'모두 보고 답하기':'말 남기기'}</button></section>`}
 function vHome(){
  const od=pRO()?[]:otherDrafts(S.date+'|'),th=isTh(),ro=S.revO??(!th&&(S.date<today()||nowHM()>='17:00'));
  const flash=S.pflash?`<div class="ok fl1" role="status"><i class="tk" aria-hidden="true"></i>${esc(S.pflash)}</div>`:'';
  const dr=od.length?`<section class="card"><h2>저장하지 않은 통증 기록</h2><div class="lk">${od.slice(0,3).map(x=>{const[k,id]=x.key.split('|');return `<button data-dr="${esc(x.key)}"><span>${fmt(k)} ${esc(x.v.t||'')}<small>${id?'고치던 기록':'새 기록'}</small></span><i class="cv" aria-hidden="true"></i></button>`}).join('')}</div></section>`:'';
- if(th)return `${flash}<div class="home"><div>${todoCard()}${ro?revCard():''}</div><div>${noteCard()}<section class="card"><h2>그 밖에</h2><div class="lk">${pRO()?'':lk('newpain','통증 기록하기')}${lk('sos','몸에 이상이 있어요','위험 증상 남기기')}${canEx()?lk('exedit','운동 목록 고치기'):''}${lk('set','설정','연락처, 백업, 분석용 파일')}${lk('help','사용법')}</div></section></div><div class="wd">${stripCard()}${weekCard()}</div></div>`;
- return `${flash}<div class="home"><div>${hero()}<section class="card sc1">${sosBtn()}</section>${dr}${todoCard()}</div><div>${ro?revCard():''}${noteCard()}</div></div>`}
+ if(th)return `${flash}<div class="home"><div>${todoCard()}${ro?revCard():''}</div><div>${noteCard()}${bkCard()}<section class="card"><h2>그 밖에</h2><div class="lk">${pRO()?'':lk('newpain','통증 기록하기')}${lk('sos','몸에 이상이 있어요','위험 증상 남기기')}${canEx()?lk('exedit','운동 목록 고치기'):''}${lk('set','설정','연락처, 백업, 분석용 파일')}${lk('help','사용법')}</div></section></div><div class="wd">${stripCard()}${weekCard()}</div></div>`;
+ return `${flash}<div class="home"><div>${hero()}<section class="card sc1">${sosBtn()}</section>${dr}${todoCard()}</div><div>${yRev()?revCard(yd()):ro?revCard():''}${noteCard()}</div></div>`}
 function vMore(){
  return `<section class="card"><h2>더보기</h2><div class="lk">${lk('trend','추이','최근 7일 요약, 통증 그래프')}${lk('talk','소통','치료사와 주고받는 말')}${lk('set','설정','글자 크기, 연락처, 지운 기록')}${lk('help','사용법')}${lk('log','업데이트 내역','지금 버전 v'+VERSION)}</div></section>
  <section class="card"><h2>월간 누적 기록</h2><p class="hint">한 달 기록을 이어서 봅니다.</p>${monthRow(['pain','pd','bp','hl','ex','rev','al'])}</section>`}
@@ -1188,9 +1208,9 @@ function vMore(){
 const noteAll=()=>{const all=[];for(const k of allKeys())for(const[id,nt]of Object.entries(day(k).notes||{}))if(nt&&nt.text&&!nt.del)all.push({k,id,...nt});return all.sort((a,b)=>b.at-a.at)};
 function vTalk(){const all=noteAll();
  return `<section class="card"><h2>서로 남기는 말</h2><p class="hint">환자분과 치료사가 함께 봅니다. <b>급한 증상은 여기에 쓰지 말고 바로 연락하세요.</b></p>
- <label class="f"><span>${fmt(S.date)}에 남길 말</span><textarea id="talkIn" placeholder="예: 오늘은 워커 짚고 걸을 때 엉덩이가 덜 아팠어요."></textarea></label>
+ <label class="f"><span>${fmt(S.date)}에 남길 말</span><textarea id="talkIn" placeholder="예: 오늘은 워커 짚고 걸을 때 엉덩이가 덜 아팠어요.">${esc(txV('talkIn'))}</textarea></label>
  <div class="row" style="margin-top:10px"><button class="btn" id="talkGo">남기기</button></div></section>
- <section class="card">${all.length?all.map(nt=>`<div class="note"><div class="who"><b>${esc(who(nt.by)||'이름 없음')}</b> · ${fmt(nt.k)} · ${when(nt.at)}${nt.by&&nt.by===S.me?` <button class="chip mini" data-delnote="${esc(nt.id)}" data-d="${esc(nt.k)}">지우기</button>`:''}</div><p>${esc(nt.text)}</p></div>`).join(''):'<p class="hint">아직 남긴 말이 없습니다.</p>'}</section>`}
+ <section class="card">${all.length?all.map(nt=>`<div class="note"><div class="who"><b>${esc(who(nt.by)||'이름 없음')}</b> · ${fmt(nt.k)} · ${when(nt.at)}${nt.by&&nt.by===S.me?` <button class="chip mini" data-delnote="${esc(nt.id)}" data-d="${esc(nt.k)}">지우기</button>`:''}</div><p>${esc(nt.text)}</p></div>`).join(''):`<p class="hint">${ld()?ldT():'아직 남긴 말이 없습니다.'}</p>`}</section>`}
 
 /* ---------- 월간 누적 ---------- */
 const sname=s=>SITES.find(x=>x[0]===s)?.[1]||s;
@@ -1228,7 +1248,7 @@ function monthView(){
 function openMonth(sec){S.monSec=sec;S.mon=S.date.slice(0,7);monthView();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 
 /* ---------- 운동 목록 고치기 ---------- */
-let exDraft=[],exBase=0;
+let exDraft=[],exBase=0,exWas='';
 /* 초안은 기본 운동과 이름이 같은 것에만 넣을 수 있음 */
 const howFor=e=>!(e.how||'').trim()&&EX0.some(x=>x.id===e.id&&x.name===e.name)?HOW0[e.id]:'';
 function exEditor(msg=''){const hn=exDraft.filter(howFor).length;
@@ -1247,7 +1267,8 @@ function guide(){
  $('dlgT').textContent='이 일지 쓰는 법';
  $('dlgA').innerHTML=`<button id="dlgX">시작하기</button>`;
  $('dlgB').innerHTML=`<div class="gd">
- <p class="hint">매일 조금씩 적으면 통증이 무엇과 함께 오르내리는지 알 수 있습니다. 담당 치료사도 함께 봅니다.</p>
+ <h4>글자 크기를 골라 주세요</h4>${fontSeg()}
+ <p class="hint" style="margin-top:22px">매일 조금씩 적으면 통증이 무엇과 함께 오르내리는지 알 수 있습니다. 담당 치료사도 함께 봅니다.</p>
  <h4>하루에 적는 것</h4>
  <div class="st"><b>아침</b><div>홈에서 <b>아침 기록</b>을 누릅니다. 투석기 화면의 숫자를 옮겨 적습니다. 이어서 혈압을 적고, <b>처음 디딜 때 통증 점수</b>를 누르고, 체중을 적습니다. 안 아픈 날도 0을 눌러 주세요.</div></div>
  <div class="st"><b>아플 때</b><div>홈에서 <b>통증 기록하기</b>를 누르고 <b>아픈 곳</b>과 <b>점수</b>를 고른 뒤 <b>저장</b>을 누릅니다. 안 아픈 날은 <b>안 아팠어요</b>만 누르면 됩니다.${isTh()?' 통증 기록은 환자분만 적고, 치료사 화면에서는 볼 수만 있습니다.':''}</div></div>
@@ -1261,8 +1282,8 @@ function guide(){
  <li>지난 날짜는 맨 위 화살표나 날짜를 눌러 고칩니다.</li>
  <li><b>맞나요?</b> 하고 물으면 숫자를 다시 봐 주세요. 체중 6kg처럼 나올 수 없는 숫자는 저장하지 않습니다.</li>
  <li>인터넷이 끊겨도 적을 수 있습니다. 연결되면 자동으로 보냅니다.</li>
- <li>글자 크기는 <b>설정</b>에서 더 키울 수 있습니다.</li>
- ${isTh()?'<li>한 달에 한 번쯤 설정의 <b>백업 파일 저장</b>을 눌러 두면 안전합니다.</li>':''}
+ <li>글자 크기는 <b>설정</b>에서 언제든 바꿀 수 있습니다.</li>
+ ${isTh()?'<li>백업한 지 한 달이 지나면 홈에 알림이 나옵니다. <b>백업 파일 저장</b>을 눌러 두면 안전합니다.</li><li>링크를 모두 잃으면 아무도 기록을 열 수 없습니다. 폰과 컴퓨터처럼 기기 두 대에서 열어 두세요.</li>':''}
  </ul>
  <div class="flag">숨참, 가슴 통증이나 답답함, 열, 배 통증이나 뿌연 배액, 도관 나온 자리의 붉어짐이나 고름, 다리 힘 빠짐, 대소변 조절 어려움, 갑자기 생긴 아주 심한 통증이 있으면 복막투석실이나 담당 의료진에게 바로 연락하세요.${telHtml()}</div>
  <p class="small" style="margin-top:14px">이 안내는 ${isTh()?'홈 아래쪽':'<b>더보기</b>'}에서 다시 볼 수 있습니다.</p></div>`;
@@ -1271,6 +1292,7 @@ function guide(){
 }
 
 /* ---------- 설정 · 업데이트 내역 ---------- */
+const fontSeg=()=>`<div class="seg" role="group" aria-label="글자 크기">${[[1,'보통'],[1.15,'크게'],[1.3,'아주 크게']].map(([v,l])=>`<button data-pref="font" data-v="${v}" aria-pressed="${S.pref.font==v}">${l}</button>`).join('')}</div>`;
 const logHtml=list=>list.map(([v,d,items])=>`<div class="log"><b>v${v}</b> <span class="small">${d}</span><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
 function settings(focusLog){
  const p=S.pref,fresh=!$('dlg').open||$('dlgT').textContent!=='설정';
@@ -1279,7 +1301,7 @@ function settings(focusLog){
  $('dlgB').innerHTML=`<div class="set">
  <h4>이 기기 화면</h4>
  <div class="it"><b>화면 종류</b><p class="small">환자용은 기록과 간단한 경과만, 치료사용은 자세한 분석과 기록 관리까지 보여 줍니다. 볼 수 있는 기록은 같습니다.${pRO()?' 통증 기록은 어느 화면에서든 환자분만 적을 수 있습니다.':''}</p><div class="seg">${[['pt','환자용'],['th','치료사용']].map(([v,l])=>`<button data-pref="view" data-v="${v}" aria-pressed="${(isTh()?'th':'pt')===v}">${l}</button>`).join('')}</div></div>
- <div class="it"><b>글자 크기</b><div class="seg">${[[1,'보통'],[1.15,'크게'],[1.3,'아주 크게']].map(([v,l])=>`<button data-pref="font" data-v="${v}" aria-pressed="${p.font==v}">${l}</button>`).join('')}</div></div>
+ <div class="it"><b>글자 크기</b>${fontSeg()}</div>
  <div class="it"><b>운동표 주 시작 요일</b><div class="seg">${[[1,'월요일'],[0,'일요일']].map(([v,l])=>`<button data-pref="week" data-v="${v}" aria-pressed="${p.week==v}">${l}</button>`).join('')}</div></div>
  ${!isTh()?'':`<div class="it"><b>하루 통증 값 (그래프·분석)</b><p class="small">하루에 여러 번 기록했을 때 그날을 무엇으로 볼지 고릅니다.</p><div class="seg">${[['max','가장 높은 값'],['mean','평균']].map(([v,l])=>`<button data-pref="agg" data-v="${v}" aria-pressed="${p.agg===v}">${l}</button>`).join('')}</div></div>`}
  <h4>함께 쓰는 설정 <span class="small">(환자분·치료사 모두에게 적용)</span></h4>
@@ -1288,17 +1310,18 @@ function settings(focusLog){
  ${isTh()?`<div class="it"><b>운동 목록</b>${canEx()?'<div class="row"><button class="btn l" id="exEdit2">운동 목록 고치기</button></div>':'<p class="small">운동 목록은 치료사용 링크로 연 기기에서만 바꿀 수 있습니다.</p>'}</div>`:''}
  ${S.own!==true?'':`<h4>링크 <span class="small">(치료사용 링크로 연 기기에만 보임)</span></h4>
  <div class="it"><b>환자용 링크</b><p class="small">누르면 로그인 없이 바로 열립니다. 링크를 가진 사람은 누구나 모든 기록을 보고 고칠 수 있으니 환자분에게만 보내 주세요.</p><div class="row"><button class="btn" data-link="p">환자용 QR과 링크</button></div></div>
- <div class="it"><b>내 다른 기기에서 열기</b><p class="small">치료사용 링크입니다. 환자분에게 보내지 마세요.</p><div class="row"><button class="btn l" data-link="t">치료사용 QR과 링크</button></div></div>
+ <div class="it"><b>내 다른 기기에서 열기, 링크 보관</b><p class="small">치료사용 링크입니다. 환자분에게 보내지 마세요. 링크를 모두 잃으면 아무도 기록을 열 수 없으니, 폰과 컴퓨터처럼 기기 두 대에서 열어 두세요.</p><div class="row"><button class="btn l" data-link="t">치료사용 QR과 링크</button></div></div>
  <div class="it"><b>링크 바꾸기</b><p class="small">링크가 다른 사람에게 새어 나갔거나 폰을 잃어버렸을 때 씁니다. 전 링크로는 더 적을 수 없고, 2시간 뒤에는 볼 수도 없습니다.</p><div class="row"><button class="btn l" id="rotBtn">링크 바꾸기</button></div></div>`}
- <h4>기록</h4>
+ ${SB||PWA.can()?'<h4>홈 화면 앱</h4>':''}
  ${SB?`<div class="it"><b>화면이 어둡게 보일 때</b><p class="small">폰이 다크 모드이면 삼성 인터넷이 이 앱까지 어둡게 바꿉니다. 크롬으로 옮기면 늘 밝게 나옵니다. 기록은 그대로 있습니다.</p>
  <ol class="small" style="margin:8px 0 12px;padding-inline-start:1.3em"><li>아래 <b>크롬으로 열기</b>를 누릅니다.</li><li>홈 화면에서 지금 쓰는 일지 아이콘을 지웁니다.</li><li>크롬에 열린 일지에서 <b>더보기</b>, <b>설정</b>, <b>앱 깔기</b>를 차례로 누릅니다.</li></ol>
  <div class="row"><button class="btn" data-cr="go">크롬으로 열기</button><button class="btn l" data-cr="copy">링크 복사</button></div><p class="small" id="crMsg" role="status"></p>
  <details style="margin-top:10px"><summary>삼성 인터넷을 계속 쓰려면</summary><p class="small">삼성 인터넷 설정의 <b>웹페이지 보기 및 스크롤</b>에서 <b>다크 모드</b>를 누르고, 웹 화면을 강제로 어둡게 하는 기능을 끕니다. 버전에 따라 메뉴 이름이 조금 다릅니다.</p></details></div>`:''}
  ${PWA.can()?`<div class="it"><b>홈 화면에 앱 깔기</b><p class="small">홈 화면의 아이콘을 누르면 바로 열립니다.</p><div class="row"><button class="btn l" data-inst="1">앱 깔기</button></div><p class="small" id="instMsg" role="status"></p></div>`:''}
+ <h4>기록</h4>
  <div class="it"><b>저장 상태</b><p>${S.net===''?'함께 보는 기록에 저장됩니다.':S.net?netTxt():'기록을 불러오는 중입니다.'}</p><p class="small">기록은 암호로 바꿔 구글 저장소(Firebase)에 둡니다. 링크를 가진 사람만 풀어 볼 수 있습니다.</p></div>
  <div class="it"><b>지운 기록</b><p class="small">잘못 지운 기록을 되돌릴 수 있습니다.</p><div class="row"><button class="btn l" id="trashBtn">지운 기록 보기 (${trashList().length}개)</button></div></div>
- ${!isTh()?'':` <div class="it"><b>백업 파일 저장</b><p class="small">모든 기록을 파일 하나로 저장합니다. 건강 정보가 들어 있으니 다른 사람이 볼 수 없는 곳에 두세요. ${(()=>{let t=0;try{t=+localStorage.getItem(BK)||0}catch(e){}return t?'이 기기에서 마지막으로 저장한 때: '+when(t):'이 기기에서는 아직 저장한 적이 없습니다.'})()}</p><div class="row"><button class="btn l" id="bkBtn">백업 파일 저장</button></div><p class="small" id="bkMsg" role="status"></p></div>
+ ${!isTh()?'':` <div class="it"><b>백업 파일 저장</b><p class="small">모든 기록을 파일 하나로 저장합니다. 건강 정보가 들어 있으니 다른 사람이 볼 수 없는 곳에 두세요. ${bkT()?'마지막으로 저장한 때: '+when(bkT()):'아직 저장한 적이 없습니다.'}</p><div class="row"><button class="btn l" id="bkBtn">백업 파일 저장</button></div><p class="small" id="bkMsg" role="status"></p></div>
  <div class="it"><b>백업 불러오기</b><p class="small">지금 없는 기록만 채워 넣습니다. 이미 있는 기록은 바뀌지 않습니다.</p><div class="row"><button class="btn l" id="bkPick">백업 파일 고르기</button></div>
  <details style="margin-top:10px"><summary>복사해 둔 글로 불러오기</summary><textarea id="bkTxt" rows="3" aria-label="복사해 둔 기록" placeholder="'모든 기록 복사'로 보관한 글을 붙여 넣으세요."></textarea><button class="btn l" id="bkTxtGo" style="margin-top:8px">확인</button></details><div id="bkRes" hidden></div></div>
  <div class="it"><b>연구 번호</b><p class="small">분석용 파일에 이름 대신 넣는 번호입니다. 영어, 숫자, 붙임표(-)로 12자까지 적습니다. 예: P01<br>이름, 병원 등록번호, 생년월일, 전화번호는 적지 마세요. 비워 두어도 됩니다.</p><div class="row"><input type="text" id="sidIn" maxlength="12" autocomplete="off" aria-label="연구 번호" placeholder="예: P01" value="${esc(S.sid)}" style="max-width:12em"><button class="btn" id="sidSave">저장</button></div><p class="small" id="sidMsg" role="status"></p></div>
@@ -1307,7 +1330,7 @@ function settings(focusLog){
  <div class="it"><b>사용법</b><div class="row"><button class="btn l" id="help2">사용법 다시 보기</button></div></div>
  <h4 id="logH">버전 · 업데이트 내역</h4>
  <p>지금 버전 <b>v${VERSION}</b>. 새 버전은 저절로 적용됩니다.</p>
- ${logHtml(CHANGES)}</div>`;
+ ${logHtml(CHANGES.slice(0,1))}<details style="margin-top:8px"><summary>지난 업데이트 내역 ${CHANGES.length-1}개</summary>${logHtml(CHANGES.slice(1))}</details></div>`;
  if(!$('dlg').open)$('dlg').showModal();
  if(focusLog)$('logH').scrollIntoView();else if(fresh)$('dlg').scrollTop=0;
 }
@@ -1336,7 +1359,13 @@ const ready=()=>S.mode!=='wait'&&(S.mode!=='db'||S.loaded);
 async function saveFile(m,name,data,type,alt){if(!ready()){m.textContent='기록을 아직 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.';return false}
  try{if(S.dl)await S.dl.save({filename:name,data});else if(!S.use){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click()}else throw{code:'unavailable'};m.textContent='저장했습니다: '+name;return true}
  catch(e){m.textContent=e?.code==='declined'?'저장을 취소했습니다.':e?.code==='rate_limited'?'잠시 뒤 다시 눌러 주세요.':'이 화면에서는 파일을 저장할 수 없습니다. 이 일지를 휴대폰의 인터넷 앱(크롬, 삼성 인터넷)이나 컴퓨터에서 열어 주세요.'+(alt||'');return false}}
-async function bkSave(){if(await saveFile($('bkMsg'),`통증투석일지_백업_${today()}.json`,JSON.stringify(backup(),null,1),'application/json',' 아래 "모든 기록 복사"를 써도 됩니다.'))try{localStorage.setItem(BK,String(Date.now()))}catch(e){}}
+/* 백업한 때: 치료사의 다른 기기에서도 알게 함께 쓰는 설정(bk)에도 남김 */
+const bkT=()=>{let t=0;try{t=+localStorage.getItem(BK)||0}catch(e){}return Math.max(t,S.bk||0)},BKN='pd-pain-bk-later';
+/* 치료사 홈: 기록이 7일 넘게 쌓였는데 백업한 지 30일이 지났거나 한 적이 없으면 알림. '나중에'를 누르면 7일 뒤에 다시 */
+function bkCard(){if(S.own!==true||!S.loaded)return'';const t=bkT();let l=0;try{l=+localStorage.getItem(BKN)||0}catch(e){}
+ if(Date.now()-t<30*864e5||Date.now()-l<7*864e5||allKeys().filter(hasRec).length<7)return'';
+ return `<section class="card" id="bkCard"><h2>기록을 백업해 주세요</h2><p>${t?`마지막 백업이 ${Math.floor((Date.now()-t)/864e5)}일 전입니다.`:'아직 백업한 적이 없습니다.'} <span class="small">건강 정보가 들어 있으니 다른 사람이 볼 수 없는 곳에 두세요.</span></p><div class="row" style="margin-top:14px"><button class="btn" id="bkNow">백업 파일 저장</button><button class="btn l" id="bkLater">나중에</button></div><p class="small" id="bkCM" role="status"></p></section>`}
+async function bkSave(m=$('bkMsg')){if(await saveFile(m,`통증투석일지_백업_${today()}.json`,JSON.stringify(backup(),null,1),'application/json',' 아래 "모든 기록 복사"를 써도 됩니다.')){S.bk=Date.now();try{localStorage.setItem(BK,String(S.bk))}catch(e){}if(S.use)saveCfg({bk:S.bk});return true}return false}
 /* 분석용 CSV: 직접 쓴 글(메모, 비고, 운동 후 느낌, 소통, 치료 변경 내용, 약 이름)과 작성자는 넣지 않음. 확인이 필요한 숫자는 빈칸 */
 const cq=v=>{if(v==null)return'';if(typeof v==='number')return String(v);let x=String(v);if(/^[=+\-@\t\r]/.test(x))x="'"+x;return /[",\n\r]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
 const toCsv=(cols,rows)=>'\ufeff'+[cols.map(c=>cq(c[0])),...rows.map(r=>cols.map(c=>cq(c[1](r))))].map(x=>x.join(',')).join('\r\n')+'\r\n';
@@ -1448,7 +1477,7 @@ function fixSel(){if(!S.sel.pd&&!S.newE.pd){const l=ents(S.date,'pd');if(l.lengt
 function render(){
  if(editing){dirty=true;return}
  dirty=false;
- const keep=['talkIn','exnIn','chgT','chgD'].map(id=>$(id)).filter(e=>e&&e.value&&e.value!==e.defaultValue).map(e=>[e.id,e.value]);
+ const keep=['chgT','chgD'].map(id=>$(id)).filter(e=>e&&e.value&&e.value!==e.defaultValue).map(e=>[e.id,e.value]);
  fixSel();wtScan();if(S.tab==='more'&&isTh()||!V[S.tab])S.tab='home';badLeave();
  $('dlabel').innerHTML=fmtL(S.date)+(S.date===today()?'<small>오늘</small>':'');$('pick').value=S.date;$('today').hidden=S.date===today();document.body.dataset.tab=S.tab;drawNav();
  const sx=$('exw')?.scrollLeft;
@@ -1461,7 +1490,7 @@ function render(){
  if(fk&&!$('dlg').open)$('view').querySelector(fk)?.focus({preventScroll:true});
  savedMsg();syncBar();alertBar();
 }
-function go(k,tab){if(tab)S.tab=tab;S.date=k;S.sel={};S.newE={};S.revO=S.pdM=undefined;S.bpXO=false;S.pflash='';S.confirmDel='';const w=$('exw');if(w)w.remove();render()}
+function go(k,tab){if(tab)S.tab=tab;S.date=k;S.sel={};S.newE={};S.revO=S.pdM=undefined;S.yO=S.bpXO=false;S.pflash='';S.confirmDel='';const w=$('exw');if(w)w.remove();render()}
 
 /* ---------- 이벤트 ---------- */
 $('prev').onclick=()=>go(addD(S.date,-1));$('next').onclick=()=>go(addD(S.date,1));$('today').onclick=()=>go(today());
@@ -1479,7 +1508,9 @@ function cur(sec,el){const e=entAt(sec,el);if(e)return structuredClone(e);const 
  return{...n,when:w,id:day(S.date)[SECS[sec]]?.[id]==null?id:n.id}}
 function setF(o,path,v){const p=path.split('.');let x=o;for(let i=0;i<p.length-1;i++){x[p[i]]=isObj(x[p[i]])?x[p[i]]:{};x=x[p[i]]}x[p[p.length-1]]=v}
 view.addEventListener('input',e=>{const t=e.target;
- if(t.dataset.revt){const d=S.date,f=t.dataset.revt,v=t.value.trim()||null;save(d,{rev:{[f]:v,...revT(d)}},700);return}
+ if(t.id==='talkIn'||t.id==='exnIn'){txSet(t.id,t.value);return}
+ if(t.id==='chgT'||t.id==='chgD'){S.chgF={...S.chgF,d:$('chgD').value,t:$('chgT').value};return}
+ if(t.dataset.revt){const d=t.closest('[data-rd]')?.dataset.rd||S.date,f=t.dataset.revt,v=t.value.trim()||null;save(d,{rev:{[f]:v,...revT(d)}},700);return}
  if(t.dataset.pf&&t.type!=='checkbox'){const d=pDraft(),was=d.dirty;pSet(t.dataset.pf,t.value.trim()===''?null:t.value);
   if(!was){const sb=view.querySelector('.savebar .small');const b=$('pSave');if(b)b.disabled=!canSave(d.v);if(sb)sb.textContent=saveHint(d,ent('pain'))}return}
  const h=t.closest('.hm'),f=h?t.dataset.hf:t.dataset.f;const box=t.closest('[data-sec]');if(!f||!box)return;const sec=box.dataset.sec;
@@ -1514,7 +1545,7 @@ function clr(sec,e,fs,msg){const k=S.date,en=structuredClone(e);for(const f of f
 function openPd(key){const[k,id]=key.split('|');S.tab='pd';S.date=k;S.sel={pd:id};S.newE={};S.confirmDel='';render();view.querySelector('[data-one=look]')?.scrollIntoView({block:'center'})}
 function goTo(w){if(w==='set')return settings();if(w==='help')return guide();if(w==='log')return settings(true);if(w==='sos')return alOpen();if(w==='exedit')return openEx();
  S.pflash='';S.confirmDel='';S.newE={};if(w==='newpain'){delete S.sel.pain;w='pain'}S.tab=w;render();scrollTo(0,0)}
-function openEx(){exDraft=structuredClone(S.ex.filter(e=>!e.to));exBase=S.exAt||0;exEditor();if(!$('dlg').open)$('dlg').showModal()}
+function openEx(){exDraft=structuredClone(S.ex.filter(e=>!e.to));exBase=S.exAt||0;exWas=JSON.stringify(exDraft);exEditor();if(!$('dlg').open)$('dlg').showModal()}
 view.addEventListener('click',e=>{const t=e.target.closest('button,[data-site]');if(!t)return;const sec=t.closest('[data-sec]')?.dataset.sec;
  if(t.dataset.go){goTo(t.dataset.go);return}
  if(t.id==='pdMore'){const o=t.getAttribute('aria-expanded')!=='true';stay(t,'#pdMore',()=>{S.pdM=o;render()});return}
@@ -1532,11 +1563,13 @@ view.addEventListener('click',e=>{const t=e.target.closest('button,[data-site]')
  if(t.id==='ssTg'){S.ssO={key:dKey(),open:t.getAttribute('aria-expanded')!=='true'};const y=scrollY;render();scrollTo(0,y);$('ssTg')?.focus({preventScroll:true});return}
  if(t.id==='pSave'){pSaveNow();return}
  if(t.id==='sos'){alOpen();return}
+ if(t.id==='bkNow'){bkSave($('bkCM')).then(ok=>{if(ok){render();snack('백업 파일을 저장했습니다. 내려받기 폴더를 확인해 주세요.')}});return}
+ if(t.id==='bkLater'){try{localStorage.setItem(BKN,String(Date.now()))}catch(e){}const y=scrollY;render();scrollTo(0,y);return}
  if(t.dataset.oddgo){const[k,s,id]=t.dataset.oddgo.split('|');const x=ents(k,s).find(e=>e.id===id);S.date=k;S.tab='pd';S.sel=s==='hl'&&x&&odd('hl',k,x,'wt')?{wt:id}:{[s]:id};S.newE={};S.confirmDel='';render();view.querySelector('.oq')?.scrollIntoView({block:'center'});return}
  if(t.dataset.oddfix){const i=(t.closest('[data-slot]')||t.closest('[data-sec]'))?.querySelector(`input[data-f="${t.dataset.oddfix}"],input[data-hf="${t.dataset.oddfix}"]`);i?.focus();i?.select?.();return}
  if(t.dataset.badback&&sec){badClr(sec,t.dataset.badback,slotOf(t)||'');const y=scrollY;editing=false;render();scrollTo(0,y);return}
  if(t.dataset.oddok&&sec){const f=t.dataset.oddok,y=scrollY;upd(sec,en=>{en.ok={...(en.ok||{}),[f]:en[f]}},t);scrollTo(0,y);return}
- if(t.dataset.rev){if(t.dataset.rev==='exP'&&pRO())return;const f=t.dataset.rev,v=t.dataset.v,on=day(S.date).rev?.[f]===v,r={[f]:on?null:v,...revT(S.date)};if(f==='med'&&(on||v!=='먹음'))r.medW=null;const y=scrollY;save(S.date,{rev:r});render();scrollTo(0,y);view.querySelector(`[data-rev="${f}"][data-v="${CSS.escape(v)}"]`)?.focus({preventScroll:true});return}
+ if(t.dataset.rev){if(t.dataset.rev==='exP'&&pRO())return;const f=t.dataset.rev,v=t.dataset.v,k=t.closest('[data-rd]')?.dataset.rd||S.date,on=day(k).rev?.[f]===v,r={[f]:on?null:v,...revT(k)};if(k!==S.date)S.yO=true;if(f==='med'&&(on||v!=='먹음'))r.medW=null;const y=scrollY;save(k,{rev:r});render();scrollTo(0,y);view.querySelector(`[data-rev="${f}"][data-v="${CSS.escape(v)}"]`)?.focus({preventScroll:true});return}
  if(t.dataset.chg){S.chg=t.dataset.chg;S.confirmDel='';const y=scrollY;render();scrollTo(0,y);return}
  if(t.dataset.chgdel){const y=scrollY;if(S.confirmDel!=='chg')S.confirmDel='chg';else{const[k,id]=t.dataset.chgdel.split('|');delRec(k,'chgE',id);S.confirmDel='';S.chg=''}render();scrollTo(0,y);return}
  if(t.dataset.chgk){const y=scrollY,v=t.dataset.chgk,c=t.dataset.cid;if(c){const[k,id]=c.split('|');save(k,{chgE:{[id]:{kind:v}}});snack('종류를 남겼습니다.',()=>save(k,{chgE:{[id]:{kind:null}}}))}else S.chgF={d:$('chgD').value,t:$('chgT').value,k:v};editing=false;render();scrollTo(0,y);view.querySelector(`[data-chgk="${v}"]${c?'':':not([data-cid])'}`)?.focus({preventScroll:true});return}
@@ -1550,8 +1583,8 @@ view.addEventListener('click',e=>{const t=e.target.closest('button,[data-site]')
  if(t.dataset.same){pSet('sites',t.dataset.same.split(','));render();return}
  if(t.dataset.dr){openRec(t.dataset.dr);return}
  if(t.id==='pdSame'){const o=pdLast();if(o)for(const f in o)badClr('pd',f);if(o)upd('pd',en=>Object.assign(en,o));return}
- if(t.dataset.todo){const to=t.dataset.to;S.tab=t.dataset.todo;S.confirmDel='';S.pflash='';S.newE={};if(to==='rev')S.revO=true;render();const x=to&&view.querySelector(GOTO[to]);if(x)x.scrollIntoView();else scrollTo(0,0);
-  if(['am','pm','wt'].includes(to)){const i=x?.querySelector('input[type=number]');if(i&&!i.value)i.focus({preventScroll:true})}return} /* 빈 칸이면 자판까지 바로 띄움 */
+ if(t.dataset.todo){const to=t.dataset.to;S.tab=t.dataset.todo;S.confirmDel='';S.pflash='';S.newE={};if(to==='rev'){S.revO=true;S.yO=false}if(to==='yrev')S.yO=true;if(to==='ypm')go(yd(),'pd');else render();const x=to&&view.querySelector(GOTO[to]);if(x)x.scrollIntoView();else scrollTo(0,0);
+  if(['am','pm','ypm','wt'].includes(to)){const i=x?.querySelector('input[type=number]');if(i&&!i.value)i.focus({preventScroll:true})}return} /* 빈 칸이면 자판까지 바로 띄움 */
  if(t.dataset.arr&&sec){upd(sec,en=>{const c=[...(en[t.dataset.arr]||[])];const i=c.indexOf(t.dataset.v);i<0?c.push(t.dataset.v):c.splice(i,1);en[t.dataset.arr]=c});return}
  if(t.dataset.one&&sec){const f=t.dataset.one;if(f==='conc')badClr('pd',f);stay(t,`[data-one="${f}"][data-v="${CSS.escape(t.dataset.v)}"]`,()=>upd(sec,en=>{let v=t.dataset.v;if(f==='conc')v=+v;en[f]=String(en[f])===String(v)?null:v},t));return}
  if(t.dataset.month){openMonth(t.dataset.month);return}
@@ -1562,9 +1595,9 @@ view.addEventListener('click',e=>{const t=e.target.closest('button,[data-site]')
  if(t.id==='exTg'){S.exT=t.getAttribute('aria-expanded')!=='true';const y=scrollY;render();scrollTo(0,y);$('exTg')?.focus({preventScroll:true});return}
  if(t.id==='trMore'){S.trM=true;const y=scrollY;render();scrollTo(0,y);return}
  if(t.id==='exEdit'){openEx();return}
- if(t.id==='talkGo'){const v=$('talkIn').value.trim();if(!v)return;const id='n'+Date.now()+Math.random().toString(36).slice(2,6);save(S.date,{notes:{[id]:{by:S.me||null,at:Date.now(),text:v}}});$('talkIn').value='';editing=false;render();return}
+ if(t.id==='talkGo'){const v=$('talkIn').value.trim();if(!v)return;const id='n'+Date.now()+Math.random().toString(36).slice(2,6);save(S.date,{notes:{[id]:{by:S.me||null,at:Date.now(),text:v}}});txSet('talkIn','');editing=false;render();return}
  if(t.dataset.delnote){delRec(t.dataset.d,'notes',t.dataset.delnote);render();return}
- if(t.id==='exnGo'){const v=$('exnIn').value.trim();if(!v)return;const en=newEnt('exn');delete S.sel.exn;en.text=v;saveEnt('exn',en);$('exnIn').value='';editing=false;render();return}
+ if(t.id==='exnGo'){const v=$('exnIn').value.trim();if(!v)return;const en=newEnt('exn');delete S.sel.exn;en.text=v;saveEnt('exn',en);txSet('exnIn','');editing=false;render();return}
  if(t.dataset.delexn){delRec(S.date,'exnE',t.dataset.delexn);render();return}
 });
 view.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.site){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
@@ -1586,9 +1619,9 @@ dlg.addEventListener('click',async e=>{const t=e.target.closest('button')||e.tar
  if(t.dataset.edel){exDraft.splice(+t.dataset.edel,1);exEditor();return}
  if(t.id==='howAll'){for(const e of exDraft){const h=howFor(e);if(h)e.how=h}exEditor('초안을 불러왔습니다. 아직 저장 전입니다. 읽고 고친 뒤 위의 저장을 눌러 주세요.');return}
  if(t.id==='eAdd'){exDraft.push({id:'x'+Date.now(),pos:'선 자세',name:'',dose:'',n:1});exEditor();return}
- if(t.id==='exEdit2'){exDraft=structuredClone(S.ex.filter(e=>!e.to));exBase=S.exAt||0;exEditor();return}
+ if(t.id==='exEdit2'){openEx();return}
  if(t.id==='exSave'){if(!qc.ex&&(S.exAt||0)!==exBase){exBase=S.exAt||0;const w=document.createElement('div');w.className='flag';w.style.marginTop='0';w.innerHTML=`<b>고치는 사이 ${esc(who(S.exBy)||'다른 사람')} 님이 목록을 바꿨습니다.</b><div class="small">한 번 더 저장하면 지금 화면의 목록으로 바뀝니다.</div><button class="btn o" id="exEdit2" style="margin-top:8px">바뀐 목록 불러오기</button>`;$('dlgB').prepend(w);$('dlg').scrollTop=0;return}
-  saveEx(exDraft,exBase);dlg.close();render();return}
+  saveEx(exDraft,exBase);exWas='';dlg.close();render();return}
 
  if(t.dataset.link){linkView(t.dataset.link);return}
  if(t.dataset.linkgo){linkDo(t.dataset.linkgo,t.dataset.role);return}
@@ -1599,8 +1632,9 @@ dlg.addEventListener('click',async e=>{const t=e.target.closest('button')||e.tar
  if(t.dataset.cr){const m=$('crMsg'),k=PDC.cur.k;
   if(pendKeys().length||Object.keys(qc).length){m.textContent='아직 보내지 못한 기록이 있습니다. 인터넷에 연결된 뒤 다시 눌러 주세요.';return}
   if(otherDrafts('').length){m.textContent='쓰다 만 통증 기록이 있습니다. 먼저 저장해 주세요.';return}
+  if(Object.keys(TX).length){m.textContent='소통이나 운동 느낌에 쓰다 만 글이 있습니다. 먼저 남기거나 지워 주세요.';return}
   t.dataset.cr==='go'?toCr(k,m):copyTo(PDC.linkOf(k,k.role),m,'복사했습니다. 크롬 주소창에 붙여 넣으세요.');return}
- if(t.dataset.pref){const k=t.dataset.pref;S.pref[k]=['agg','view'].includes(k)?t.dataset.v:+t.dataset.v;if(k==='view'){S.exT=undefined;S.trM=false}savePref();settings();render();return}
+ if(t.dataset.pref){const k=t.dataset.pref;S.pref[k]=['agg','view'].includes(k)?t.dataset.v:+t.dataset.v;if(k==='view'){S.exT=undefined;S.trM=false}savePref();if(k==='font'&&dlg.querySelector('.gd')){guide();dlg.scrollTop=0;dlg.querySelector('[data-pref=font][aria-pressed=true]')?.focus({preventScroll:true})}else settings();render();return}
  if(t.id==='concSave'){const v=$('concIn').value.split(/[,\s]+/).map(x=>x.trim()).filter(x=>x&&!isNaN(+x)&&!hard('pd','conc',x));if(v.length){S.concs=v;saveCfg({concs:S.concs});settings();render()}return}
  if(t.id==='telSave'){S.tel={name:$('telName').value.trim(),no:$('telNo').value.trim()};saveCfg({tel:S.tel});settings();render();return}
  if(t.id==='sidSave'){const v=$('sidIn').value.trim();if(v&&!sidOk(v)){$('sidMsg').textContent='영어, 숫자, 붙임표(-)로 12자까지만 쓸 수 있고, 등록번호나 전화번호처럼 긴 숫자는 쓸 수 없습니다.';$('sidIn').focus();return}S.sid=v;saveCfg({sid:v});settings();$('sidMsg').textContent=v?'저장했습니다.':'연구 번호를 비웠습니다.';return}
@@ -1617,6 +1651,8 @@ dlg.addEventListener('click',async e=>{const t=e.target.closest('button')||e.tar
  if(t.id==='copyAll'){if(!ready()){$('copyMsg').textContent='기록을 아직 불러오는 중입니다.';return}const txt=JSON.stringify(backup(),null,1);
   try{await navigator.clipboard.writeText(txt);$('copyMsg').textContent='복사했습니다.'}catch(err){const b=$('copyBox');b.hidden=false;b.value=txt;b.select();$('copyMsg').textContent='아래 글을 길게 눌러 복사해 주세요.'}return}
 });
+/* 고치던 운동 목록을 저장하지 않고 닫음(뒤로가기 포함) */
+dlg.addEventListener('close',()=>{if($('exSave')&&exWas&&JSON.stringify(exDraft)!==exWas)snack('운동 목록을 저장하지 않았습니다.',()=>{exEditor();if(!dlg.open)dlg.showModal();BACK.fit()},'이어서 고치기',15000)});
 dlg.addEventListener('input',e=>{const t=e.target;if(S.alD&&(t.id==='alT'||t.id==='alM'))S.alD.v[t.id==='alT'?'t':'memo']=t.value;if(t.dataset.ei)exDraft[+t.dataset.ei][t.dataset.ef]=t.dataset.ef==='n'?+t.value:t.value});
 dlg.addEventListener('change',e=>{const t=e.target;if(t.id==='bkOver'){$('bkGo').disabled=!t.checked&&!bkP?.n.add;return}if(t.dataset.al&&S.alD){const v=S.alD.v,c=(v.sym||[]).filter(x=>x!==t.dataset.al);if(t.checked)c.push(t.dataset.al);v.sym=c;const b=$('alSave');if(b)b.disabled=!c.length;return}if(t.dataset.ei)exDraft[+t.dataset.ei][t.dataset.ef]=t.value});
 
@@ -1659,7 +1695,7 @@ const UK='pd-pain-up';
  const get=()=>{try{return JSON.parse(sessionStorage.getItem(UK)||'{}')}catch(e){return{}}};
  const txt=()=>['talkIn','exnIn','chgT'].some(i=>$(i)?.value&&$(i).value!==$(i).defaultValue);
  /* 적는 중, 창이 열림, 되돌리기 단추가 보임, 아직 못 보낸 기록이 있음 가운데 하나라도 있으면 기다림 */
- const free=()=>S.mode==='db'&&!editing&&!$('dlg').open&&!snFn&&!Object.keys(S.bad).length&&!pendKeys().length&&!Object.keys(qc).length&&!txt()&&!S.confirmDel&&!(S.tab==='pain'&&!pRO()&&pDraft().dirty)&&!document.body.classList.contains('gated');
+ const free=()=>S.mode==='db'&&!editing&&!$('dlg').open&&!snFn&&!Object.keys(S.bad).length&&!pendKeys().length&&!Object.keys(qc).length&&!txt()&&!S.chgF?.t&&!S.confirmDel&&!(S.tab==='pain'&&!pRO()&&pDraft().dirty)&&!document.body.classList.contains('gated');
  const turn=()=>{if(!due||!free())return;const n=Date.now();if(!document.hidden&&n-tch<2e4&&tch>back)return; /* 돌아와서 아직 누르지 않았거나 20초 쉬었을 때 */
   clearInterval(tm);try{sessionStorage.setItem(UK,JSON.stringify({v:due,at:n,tab:S.tab,date:S.date===today()?'':S.date}))}catch(e){return}due='';location.reload()};
  const look=async()=>{if(due||Date.now()-at<6e4||S.mode!=='db')return;at=Date.now();
@@ -1679,7 +1715,7 @@ function start(h){
  loadPref();applyPref();loadLocal();S.use=!!window.claude?.use;try{const o=localStorage.getItem(OK);if(o)S.own=o==='1'}catch(e){}S.mode=S.use?'wait':'local';render();
  window.claude?.hot?.snapshot?.(()=>({date:S.date,tab:S.tab,sel:S.sel,drafts:S.drafts,ob:Object.fromEntries(pendKeys().map(k=>[k,pend(k)])),qc:Object.fromEntries(Object.entries(qc).map(([c,{draft,body,bases,at}])=>[c,{draft,body,bases,at}])),g:1}));
  let seen=!!h?.g,prev=null;try{seen=seen||!!localStorage.getItem(GK);prev=localStorage.getItem(VK)}catch(e){seen=true}
- if(!seen)guide();else if(cmpV(VERSION,prev||'1.1.0')>0)updateNotice(prev||'1.1.0');
+ if(!seen)guide();else if(cmpV(VERSION,prev||'1.1.0')>0){if(isTh())updateNotice(prev||'1.1.0');else try{localStorage.setItem(VK,VERSION)}catch(e){}} /* 환자 화면에는 창을 띄우지 않음. 내역은 설정에 있음 */
  BACK.fit();
  if(!window.claude?.use){stat('이 기기에만 저장됩니다.');return}
  (async()=>{
@@ -1690,9 +1726,9 @@ function start(h){
   db=await claude.use('db').catch(()=>null);
   if(!db){S.mode='local';claimOutbox(h?.ob);claimCfg(h?.qc);saveLocal();render();stat('이 기기에만 저장됩니다.',1);return}
   S.mode='db';S.days={};claimOutbox(h?.ob);claimCfg(h?.qc);render();flushAll();
-  const tm=setTimeout(()=>{if(!S.net)stat('기록을 아직 불러오는 중입니다. 조금만 기다려 주세요.',1)},10000);
+  const tm=[[1200,1],[10000,2]].map(([ms,v])=>setTimeout(()=>{S.slow=v;savedMsg()},ms)); /* 금방 받으면 알림을 띄우지 않음 */
   db.collection('days').onSnapshot(snap=>{
-   if(!snap.metadata.fromCache){clearTimeout(tm);S.loaded=true}
+   if(!snap.metadata.fromCache){tm.forEach(clearTimeout);S.loaded=true;S.slow=0}
    const nd={};for(const d of snap.docs){const v=d.data();if(v){nd[d.id]=structuredClone(v)}}
    for(const k of pendKeys())nd[k]=merge(nd[k],pend(k));
    S.days=nd;
@@ -1700,7 +1736,7 @@ function start(h){
    names(ids).then(()=>render());
   });
   db.doc('config/exercises').onSnapshot(s=>{const it=s.exists?s.data()?.items:null;if(!s.exists&&s.metadata?.fromCache)return;if(Array.isArray(it)&&it.length){S.exAt=s.data().at||0;S.exBy=s.data().by||null;S.exSet=true;if(!qc.ex)S.ex=structuredClone(it);names([S.exBy]).then(()=>render())}},()=>{});
-  db.doc('config/settings').onSnapshot(s=>{const o=s.exists?s.data()||{}:{},c=o.concs;if(Array.isArray(c)&&c.length)S.concs=c.map(String);if(isObj(o.tel))S.tel={name:String(o.tel.name||''),no:String(o.tel.no||'')};S.sid=sidOk(o.sid)?o.sid:'';showCfg();render()},()=>{});
+  db.doc('config/settings').onSnapshot(s=>{const o=s.exists?s.data()||{}:{},c=o.concs;if(Array.isArray(c)&&c.length)S.concs=c.map(String);if(isObj(o.tel))S.tel={name:String(o.tel.name||''),no:String(o.tel.no||'')};S.sid=sidOk(o.sid)?o.sid:'';S.bk=Math.max(S.bk||0,num(o.bk)||0);showCfg();render()},()=>{});
  })();
 }
 
@@ -1772,7 +1808,7 @@ addEventListener('hashchange',()=>{if(location.hash.length>20)location.reload()}
 
 /* ---------- 링크 보기와 바꾸기 (치료사용) ---------- */
 function linkView(role,head=''){const x=PDC.linkOf(PDC.cur.k,role);$('dlgT').textContent=RN[role]+' 링크';$('dlgA').innerHTML='<button id="toSet">설정으로</button><button id="dlgX">닫기</button>';
- $('dlgB').innerHTML=`${head?`<p style="margin-bottom:12px"><b>${esc(head)}</b></p>`:''}<p class="hint">${role==='p'?'환자분 폰의 카메라로 이 QR을 찍는 방법이 가장 쉽고 안전합니다.':'내 다른 폰이나 컴퓨터에서 여는 링크입니다. 환자분에게 보내지 마세요.'}</p><div class="qr">${qrSvg(x)}</div><div class="row" style="justify-content:center">${navigator.share?`<button class="btn" data-linkgo="share" data-role="${role}">링크 보내기</button>`:''}<button class="btn l" data-linkgo="copy" data-role="${role}">링크 복사</button></div><p class="small" id="lkMsg" role="status" style="text-align:center;margin-top:10px"></p><div class="flag"><b>이 링크가 곧 열쇠입니다.</b> 가진 사람은 누구나 로그인 없이 모든 기록을 보고 고칠 수 있습니다. 단체방에 올리거나 이 화면을 캡처해 두지 마세요.</div>`;
+ $('dlgB').innerHTML=`${head?`<p style="margin-bottom:12px"><b>${esc(head)}</b></p>`:''}<p class="hint">${role==='p'?'환자분 폰의 카메라로 이 QR을 찍는 방법이 가장 쉽고 안전합니다.':'내 다른 폰이나 컴퓨터에서 여는 링크입니다. 환자분에게 보내지 마세요.'}</p><div class="qr">${qrSvg(x)}</div><div class="row" style="justify-content:center">${navigator.share?`<button class="btn" data-linkgo="share" data-role="${role}">링크 보내기</button>`:''}<button class="btn l" data-linkgo="copy" data-role="${role}">링크 복사</button></div><p class="small" id="lkMsg" role="status" style="text-align:center;margin-top:10px"></p><div class="flag"><b>이 링크가 곧 열쇠입니다.</b> 가진 사람은 누구나 로그인 없이 모든 기록을 보고 고칠 수 있습니다. 단체방에 올리거나 이 화면을 캡처해 두지 마세요.</div>${role==='t'?'<div class="flag" style="background:var(--soft)"><b>링크를 모두 잃으면 되찾을 수 없습니다.</b> 저장소에 기록이 남아 있어도 앱을 만든 사람이나 구글도 열어 줄 수 없습니다. 둘 가운데 하나는 꼭 해 두세요.<ul><li><b>기기 두 대에서 열어 두기:</b> 폰과 컴퓨터에서 모두 열어 두면, 하나를 잃어도 다른 하나의 설정에서 이 링크를 다시 볼 수 있습니다.</li><li><b>비밀번호 관리 앱에 넣어 두기:</b> 링크 복사를 누른 뒤 붙여 넣습니다.</li></ul></div>':''}`;
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 async function linkDo(how,role){const x=PDC.linkOf(PDC.cur.k,role),m=$('lkMsg');if(how==='copy'){copyTo(x,m,'복사했습니다. 받을 사람에게만 붙여 넣어 주세요.');return}
  try{await navigator.share({title:'통증·투석 일지',text:'통증·투석 일지입니다. 누르면 바로 열립니다. 다른 사람에게 보내지 마세요.',url:x})}catch(e){if(e?.name!=='AbortError')m.textContent='보내지 못했습니다. 링크 복사를 눌러 주세요.'}}
