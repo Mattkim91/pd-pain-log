@@ -225,7 +225,6 @@ h3.pq{margin:30px 0 10px;font-size:19px;letter-spacing:-.02em}.mst{font-size:16p
 .sy{background:#fff4dc}
 .top-b>.al,.top-b>.sy{border-radius:0;padding:16px 20px}.top-b>.al{background:var(--pain2);gap:12px}.als{line-height:1.4;font-size:17px;margin-top:2px}.al .row{flex:1 1 auto;flex-wrap:nowrap}.al .btn{flex:1 1 auto;min-height:48px;padding:8px 12px}
 .al1{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:0;background:var(--pain2);min-height:50px;padding:6px 20px;line-height:1.35}
-.tel{display:inline-block;color:var(--red);font-weight:700;padding:8px 0;text-underline-offset:4px}
 #snack{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + 12px + env(safe-area-inset-bottom));z-index:40;max-width:520px;margin:auto;background:#24282e;color:#fff;border-radius:16px;padding:10px 10px 10px 18px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px;box-shadow:0 8px 28px rgba(0,0,0,.22)}#snack[hidden]{display:none}@media(min-height:481px){body:has(.savebar) #snack{bottom:calc(var(--nav) + 126px + env(safe-area-inset-bottom))}}/* 통증 화면의 저장 단추를 덮지 않게 */#snack button{background:none;color:#8fdbe6;white-space:nowrap;min-height:44px;padding:0 12px}
 #sv{position:fixed;top:calc(var(--hd) + 10px);left:50%;transform:translateX(-50%);z-index:30;background:#24282eeb;color:#fff;border-radius:999px;padding:7px 18px;font-size:16px;font-weight:600;pointer-events:none;white-space:nowrap}#sv.bad{background:#7d5200}#sv[hidden]{display:none}
 /* 운동 */
@@ -332,13 +331,14 @@ dialog::backdrop{background:rgba(15,18,22,.5)}
 <div id="snack" role="status" hidden></div>
 <div id="sv" aria-hidden="true" hidden></div>
 
-<script src="qrcode.js?v=2.4.1"></script>
-<script src="cloud.js?v=2.4.1"></script>
+<script src="qrcode.js?v=2.4.2"></script>
+<script src="cloud.js?v=2.4.2"></script>
 <script>
 {
 /* ---------- 버전 ---------- */
-const VERSION='2.4.1';
+const VERSION='2.4.2';
 const CHANGES=[
+ ['2.4.2','2026-12-27',['복막투석실 전화번호 칸과 전화 단추를 뺐습니다. 이상이 있을 때 119나 복막투석실에 먼저 연락하라는 안내는 그대로 나옵니다.']],
  ['2.4.1','2026-12-26',['안 아프다고 누른 뒤에도 통증을 더 적을 수 있다고 홈과 통증 탭에 보여 줍니다. 통증을 적으면 그날 점수는 적은 통증으로 바뀝니다.','같은 날 통증을 적었으면, 안 아프다고 누른 것은 통증 횟수와 월간 기록의 점수 평균에서 뺍니다. 적어 둔 내용은 그대로입니다.']],
  ['2.4.0','2026-12-26',['안 아픈 때와 안 아픈 날을 나눴습니다. 낮에는 "지금은 안 아파요"가 나오고, 오후 5시부터 "오늘 안 아팠어요"가 나옵니다. 저녁에 이 단추를 눌러야 안 아픈 날이 됩니다.','아침 첫 디딤이 0점이라고 해서 그날 통증이 0점으로 나오지 않습니다. 지난 기록도 같은 방법으로 다시 계산하며, 적어 둔 내용은 그대로입니다.','통증을 적을 때 상황을 고르지 않았으면 저장한 뒤 홈에서 한 번 묻습니다. 건너뛰어도 됩니다.','위 혈압과 아래 혈압 가운데 하나만 적으면 빠졌다고 알려 줍니다.','분석용 파일에 하루 전체가 안 아팠는지 확인되지 않은 날과, 단추로 남긴 0점이 하루 전체인지가 들어갑니다.']],
  ['2.3.0','2026-12-26',['최근 7일 요약의 "적게 한 운동"을 운동을 적은 날만 세어 보여 줍니다. 적지 않은 날까지 안 한 것으로 세어, 다 한 운동도 적게 한 것으로 나오던 문제를 고쳤습니다.','지난 날짜를 보다가 앱을 나간 지 30분이 넘어 다시 열면 오늘 날짜로 돌아옵니다. 지난 날짜에 적으면 저장 안내에 그 날짜가 함께 나옵니다.','통증 부위를 손가락으로 누를 때 생기던 검은 네모 테두리를 없앴습니다.','화면 아래 안내줄이 통증 저장 단추를 덮던 문제를 고쳤습니다.','좁은 화면에서 글자를 크게 하면 낱말이 중간에 끊기고 시간이 잘리던 문제를 고쳤습니다.','치료사 화면: 위험 증상 때 연락할 전화번호가 비어 있으면 홈에 알림이 나옵니다.']],
@@ -471,6 +471,7 @@ const ent=(sec)=>{const id=S.sel[sec];return id?ents(S.date,sec).find(e=>e.id===
 /* ---------- 저장소 ---------- */
 let db=null,user=null,editing=false,dirty=false;
 const LK='pd-pain-log-v1',PK='pd-pain-pref',GK='pd-pain-guide-seen',OK='pd-pain-own',VK='pd-pain-ver',DK='pd-pain-drafts';
+/* tel: v2.4.1까지 설정에서 받던 투석실 전화번호. 이제 화면에 나오지 않고, 전에 적은 값만 지우지 않고 백업에 남김 */
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LK)||'{}');S.days=j.days||{};if(j.ex)S.ex=j.ex;if(j.concs)S.concs=j.concs;if(j.tel)S.tel=j.tel;if(sidOk(j.sid))S.sid=j.sid}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LK,JSON.stringify({days:S.days,ex:S.ex,concs:S.concs,tel:S.tel,sid:S.sid}))}catch(e){}}
 /* 연구 번호: 이름 대신 분석용 파일에 넣음. 등록번호·생년월일·전화번호처럼 보이는 긴 숫자는 받지 않음 */
@@ -567,7 +568,7 @@ let snT=0,snFn=null,snLab='';
 function snack(t,fn,lab='되돌리기',ms=9000){snFn=fn;snLab=lab;$('snack').innerHTML=`<span>${esc(t)}</span>${fn?`<button class="btn" id="snGo">${lab}</button>`:''}`;$('snack').hidden=false;clearTimeout(snT);snT=setTimeout(()=>{$('snack').hidden=true;snFn=null},ms)}
 $('snack').addEventListener('click',e=>{if(e.target.id==='snGo'&&snFn){const f=snFn;if(snLab==='되돌리기'){f();snack('되돌렸습니다.');render()}else{$('snack').hidden=true;snFn=null;f()}}});
 
-/* ---------- 함께 쓰는 설정(운동 목록·연락처·농도): 저장소가 받을 때까지 기기에 보관하고 다시 보냄 ---------- */
+/* ---------- 함께 쓰는 설정(운동 목록·농도): 저장소가 받을 때까지 기기에 보관하고 다시 보냄 ---------- */
 const qc={},CQ='pd-pain-cfgq',CNAME={ex:'운동 목록',set:'설정'};let cfgRun=Promise.resolve();
 const cqKey=()=>CQ+'|'+(S.me||'?');
 function persistCfg(c){try{const j=JSON.parse(localStorage.getItem(cqKey())||'{}');if(qc[c]){const{draft,body,bases,at}=qc[c];j[c]={draft,body,bases,at}}else delete j[c];if(Object.keys(j).length)localStorage.setItem(cqKey(),JSON.stringify(j));else localStorage.removeItem(cqKey())}catch(e){obOK=false}}
@@ -785,13 +786,12 @@ function ckList(f,list,o={}){const v=S.pdr.v,cur=v[f];
 /* 문항마다 붙는 표시. 필수는 canSave와 맞아야 함 */
 const must=n=>n?'<span class="mst y">(필수)</span>':'<span class="mst">(선택)</span>';
 const pq=(title,hint='')=>`<h3 class="pq">${title} ${must()}</h3>${hint?`<p class="hint">${hint}</p>`:''}`;
-const telHtml=()=>S.tel.no?`<div>연락처: <a class="tel" href="tel:${esc(S.tel.no.replace(/[^\d+]/g,''))}">${esc([S.tel.name,S.tel.no].filter(Boolean).join(' '))}</a></div>`:'';
 /* 최근 위험 증상: 적은 사람에게는 이틀 동안 연락 안내, 다른 사람에게는 확인할 때까지(14일) */
 const sosBtn=()=>`<button class="sos" id="sos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 19.5h18.4zM12 10v4.5M12 17v.1"/></svg><span><b>몸에 이상이 있어요</b><small>숨참, 가슴 통증, 열, 뿌연 배액</small></span><i class="cv" aria-hidden="true"></i></button>`;
 const has119=L=>(L||[]).some(x=>EMG.includes(x)),t119='가슴이 아프거나 숨이 많이 차면 바로 119에 전화하세요.';
 const dangers=k=>['al','pain','pd'].flatMap(sec=>ents(k,sec).map(e=>({e,sec,fl:sec==='pd'?(e.look==='흐림'?['배액이 뿌옇게 나옴']:[]):pSym(e).filter(x=>FLAGS.includes(x))}))).filter(x=>x.fl.length);
-const callFirst=done=>`<div class="flag cf"><b class="redt">기록보다 연락이 먼저입니다</b><ul><li><b>${t119}</b></li><li>${done?'아직 연락하지 않았으면':'다른 증상도'} 복막투석실이나 담당 의료진에게 바로 연락하세요.${telHtml()||'<div class="small">연락처는 설정에서 넣을 수 있습니다.</div>'}</li><li>연락이 닿지 않거나 갑자기 심해지면 119에 전화하거나 응급실로 가세요.</li></ul></div>`;
-const callNow=L=>`<div class="flag"><b class="redt">${has119(L)?t119+' ':''}복막투석실이나 담당 의료진에게 바로 연락하세요.</b> 기록만으로는 전달되지 않을 수 있습니다.${telHtml()||'<div class="small">연락처는 설정에서 넣을 수 있습니다.</div>'}</div>`;
+const callFirst=done=>`<div class="flag cf"><b class="redt">기록보다 연락이 먼저입니다</b><ul><li><b>${t119}</b></li><li>${done?'아직 연락하지 않았으면':'다른 증상도'} 복막투석실이나 담당 의료진에게 바로 연락하세요.</li><li>연락이 닿지 않거나 갑자기 심해지면 119에 전화하거나 응급실로 가세요.</li></ul></div>`;
+const callNow=L=>`<div class="flag"><b class="redt">${has119(L)?t119+' ':''}복막투석실이나 담당 의료진에게 바로 연락하세요.</b> 기록만으로는 전달되지 않을 수 있습니다.</div>`;
 /* 위험 증상 창: S.alD = {k 날짜, id 고치는 기록, v 내용} — 닫아도 저장 전 내용은 남음 */
 function alOpen(k,id){const e=id?ents(k,'al').find(x=>x.id===id):null;
  if(e)S.alD={k,id,v:structuredClone(e),b0:structuredClone(e)};else if(!S.alD||S.alD.id||S.alD.k!==today())S.alD={k:today(),id:'',v:{t:nowHM(),sym:[],memo:''}};
@@ -803,14 +803,13 @@ function alOpen(k,id){const e=id?ents(k,'al').find(x=>x.id===id):null;
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 function alSave(){const{k,id,v}=S.alD;if(!(v.sym||[]).length)return;saveEnt('al',{...v,memo:v.memo||null,id:id||'a'+Date.now().toString(36)},S.alD.b0,0,k);S.alD=null;render();
  $('dlgT').textContent='기록했습니다';$('dlgB').innerHTML=`<p><b>${v.sym.map(esc).join(', ')}</b></p>${callFirst(1)}<p>함께 보는 치료사 화면에도 나타나지만, 바로 보지 못할 수 있습니다.</p>`;$('dlg').scrollTop=0}
-/* 홈에는 짧은 카드(전화 단추), 다른 화면에는 한 줄. 한 줄을 누르면 홈의 카드로 감 */
+/* 홈에는 짧은 카드, 다른 화면에는 한 줄. 한 줄을 누르면 홈의 카드로 감 */
 function alertBar(){const L=[];
  for(let i=0;i<14;i++){const k=addD(today(),-i);for(const{e,sec,fl}of dangers(k)){
   const ack=day(k).flagAck?.[e.id],ok=ack&&ack.at>=(e.at||0),mine=!S.me||e.by===S.me;if(mine?i>1:ok)continue;L.push({k,e,sec,fl,ack,ok,mine})}}
- const tn=telNo();
  $('alert').innerHTML=!L.length?'':S.tab!=='home'?`<button class="al1" data-ago="1"><span><b class="redt">위험 증상</b> ${esc(L[0].fl[0])}${L.length>1||L[0].fl.length>1?` 외 ${L.reduce((n,x)=>n+x.fl.length,0)-1}`:''}</span><i class="cv" aria-hidden="true"></i></button>`
- :L.map(({k,e,sec,fl,ack,ok,mine})=>`<div class="al" role="alert"><div><b class="redt">${fl.map(esc).join(', ')}</b> <span class="small">${fmt(k)} ${esc(e.t||'')}</span><div class="als">${mine?(ok?`${esc(who(ack.by)||'함께 보는 사람')} 님이 기록을 확인했습니다. 계속되면 다시 연락하세요.`:(has119(fl)?t119+' ':'')+(tn?'기록만으로는 전달되지 않습니다. 바로 연락하세요.':'기록만으로는 전달되지 않습니다. 복막투석실이나 담당 의료진에게 바로 연락하세요.')):`${esc(who(e.by)||'다른 사용자')} 님이 남겼습니다. 연락했는지 확인해 주세요.`}</div></div>
-  <div class="row">${mine?(tn?`<a class="btn r" href="tel:${esc(tn)}" aria-label="${esc([S.tel.name,S.tel.no].filter(Boolean).join(' '))} 전화">${esc(S.tel.name||S.tel.no)} 전화</a>`:''):`<button class="btn r" data-ack="${esc(e.id)}" data-d="${k}">확인했음</button>`}<button class="btn o" ${sec==='al'?'data-alo':sec==='pd'?'data-pdo':'data-dr'}="${esc(k+'|'+e.id)}">기록 보기</button></div></div>`).join('')}
+ :L.map(({k,e,sec,fl,ack,ok,mine})=>`<div class="al" role="alert"><div><b class="redt">${fl.map(esc).join(', ')}</b> <span class="small">${fmt(k)} ${esc(e.t||'')}</span><div class="als">${mine?(ok?`${esc(who(ack.by)||'함께 보는 사람')} 님이 기록을 확인했습니다. 계속되면 다시 연락하세요.`:(has119(fl)?t119+' ':'')+'기록만으로는 전달되지 않습니다. 복막투석실이나 담당 의료진에게 바로 연락하세요.'):`${esc(who(e.by)||'다른 사용자')} 님이 남겼습니다. 연락했는지 확인해 주세요.`}</div></div>
+  <div class="row">${mine?'':`<button class="btn r" data-ack="${esc(e.id)}" data-d="${k}">확인했음</button>`}<button class="btn o" ${sec==='al'?'data-alo':sec==='pd'?'data-pdo':'data-dr'}="${esc(k+'|'+e.id)}">기록 보기</button></div></div>`).join('')}
 /* 치료사가 보는 통증 화면: 고른 날의 기록과 그 전 기록. 적거나 고치거나 지우는 단추가 없음 */
 function vPainRO(){const L=ents(S.date,'pain'),on=S.sel.pain,c={};for(const e of L)for(const s of e.sites||[])c[s]=(c[s]||0)+1;
  const heat=Object.fromEntries(SITES.map(([s])=>[s,{n:c[s]||0,r:c[s]?.75:0}])),past=[];
@@ -1222,10 +1221,10 @@ function vHome(){
  const od=pRO()?[]:otherDrafts(S.date+'|'),th=isTh(),ro=S.revO??(!th&&(S.date<today()||nowHM()>='17:00'));
  const flash=S.pflash?`<div class="ok fl1" role="status"><i class="tk" aria-hidden="true"></i>${esc(S.pflash)}</div>`:'';
  const dr=od.length?`<section class="card"><h2>저장하지 않은 통증 기록</h2><div class="lk">${od.slice(0,3).map(x=>{const[k,id]=x.key.split('|');return `<button data-dr="${esc(x.key)}"><span>${fmt(k)} ${esc(x.v.t||'')}<small>${id?'고치던 기록':'새 기록'}</small></span><i class="cv" aria-hidden="true"></i></button>`}).join('')}</div></section>`:'';
- if(th)return `${flash}<div class="home"><div>${todoCard()}${ro?revCard():''}</div><div>${telCard()}${noteCard()}${bkCard()}<section class="card"><h2>그 밖에</h2><div class="lk">${pRO()?'':lk('newpain','통증 기록하기')}${lk('sos','몸에 이상이 있어요','위험 증상 남기기')}${canEx()?lk('exedit','운동 목록 고치기'):''}${lk('set','설정','연락처, 백업, 분석용 파일')}${lk('help','사용법')}</div></section></div><div class="wd">${stripCard()}${weekCard()}</div></div>`;
+ if(th)return `${flash}<div class="home"><div>${todoCard()}${ro?revCard():''}</div><div>${noteCard()}${bkCard()}<section class="card"><h2>그 밖에</h2><div class="lk">${pRO()?'':lk('newpain','통증 기록하기')}${lk('sos','몸에 이상이 있어요','위험 증상 남기기')}${canEx()?lk('exedit','운동 목록 고치기'):''}${lk('set','설정','백업, 분석용 파일')}${lk('help','사용법')}</div></section></div><div class="wd">${stripCard()}${weekCard()}</div></div>`;
  return `${flash}${askCard()}<div class="home"><div>${hero()}<section class="card sc1">${sosBtn()}</section>${dr}${todoCard()}</div><div>${yRev()?revCard(yd()):ro?revCard():''}${noteCard()}</div></div>`}
 function vMore(){
- return `<section class="card"><h2>더보기</h2><div class="lk">${lk('trend','추이','최근 7일 요약, 통증 그래프')}${lk('talk','소통','치료사와 주고받는 말')}${lk('set','설정','글자 크기, 연락처, 지운 기록')}${lk('help','사용법')}${lk('log','업데이트 내역','지금 버전 v'+VERSION)}</div></section>
+ return `<section class="card"><h2>더보기</h2><div class="lk">${lk('trend','추이','최근 7일 요약, 통증 그래프')}${lk('talk','소통','치료사와 주고받는 말')}${lk('set','설정','글자 크기, 지운 기록')}${lk('help','사용법')}${lk('log','업데이트 내역','지금 버전 v'+VERSION)}</div></section>
  <section class="card"><h2>월간 누적 기록</h2><p class="hint">한 달 기록을 이어서 봅니다.</p>${monthRow(['pain','pd','bp','hl','ex','rev','al'])}</section>`}
 
 /* ---------- 소통 ---------- */
@@ -1309,7 +1308,7 @@ function guide(){
  <li>글자 크기는 <b>설정</b>에서 언제든 바꿀 수 있습니다.</li>
  ${isTh()?'<li>백업한 지 한 달이 지나면 홈에 알림이 나옵니다. <b>백업 파일 저장</b>을 눌러 두면 안전합니다.</li><li>링크를 모두 잃으면 아무도 기록을 열 수 없습니다. 폰과 컴퓨터처럼 기기 두 대에서 열어 두세요.</li>':''}
  </ul>
- <div class="flag">숨참, 가슴 통증이나 답답함, 열, 배 통증이나 뿌연 배액, 도관 나온 자리의 붉어짐이나 고름, 다리 힘 빠짐, 대소변 조절 어려움, 갑자기 생긴 아주 심한 통증이 있으면 복막투석실이나 담당 의료진에게 바로 연락하세요.${telHtml()}</div>
+ <div class="flag">숨참, 가슴 통증이나 답답함, 열, 배 통증이나 뿌연 배액, 도관 나온 자리의 붉어짐이나 고름, 다리 힘 빠짐, 대소변 조절 어려움, 갑자기 생긴 아주 심한 통증이 있으면 복막투석실이나 담당 의료진에게 바로 연락하세요.</div>
  <p class="small" style="margin-top:14px">이 안내는 ${isTh()?'홈 아래쪽':'<b>더보기</b>'}에서 다시 볼 수 있습니다.</p></div>`;
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
  try{localStorage.setItem(GK,'1');localStorage.setItem(VK,VERSION)}catch(e){}
@@ -1330,7 +1329,6 @@ function settings(focusLog){
  ${!isTh()?'':`<div class="it"><b>하루 통증 값 (그래프·분석)</b><p class="small">하루에 여러 번 기록했을 때 그날을 무엇으로 볼지 고릅니다.</p><div class="seg">${[['max','가장 높은 값'],['mean','평균']].map(([v,l])=>`<button data-pref="agg" data-v="${v}" aria-pressed="${p.agg===v}">${l}</button>`).join('')}</div></div>`}
  <h4>함께 쓰는 설정 <span class="small">(환자분·치료사 모두에게 적용)</span></h4>
  <div class="it"><b>투석액 농도 단추 (%)</b><p class="small">쉼표로 나눠 적습니다. 예: 1.36, 2.27, 3.86</p><div class="row"><input type="text" id="concIn" value="${esc(S.concs.join(', '))}" style="max-width:20em"><button class="btn" id="concSave">저장</button></div></div>
- <div class="it"><b>위험 증상 때 연락처</b><p class="small">복막투석실 등 환자분이 바로 연락할 곳입니다. 위험 증상 안내에 함께 나옵니다.</p><div class="row"><input type="text" id="telName" aria-label="연락할 곳 이름" placeholder="예: 복막투석실" value="${esc(S.tel.name)}" style="max-width:12em"><input type="text" id="telNo" inputmode="tel" aria-label="전화번호" placeholder="전화번호" value="${esc(S.tel.no)}" style="max-width:12em"><button class="btn" id="telSave">저장</button></div></div>
  ${isTh()?`<div class="it"><b>운동 목록</b>${canEx()?'<div class="row"><button class="btn l" id="exEdit2">운동 목록 고치기</button></div>':'<p class="small">운동 목록은 치료사용 링크로 연 기기에서만 바꿀 수 있습니다.</p>'}</div>`:''}
  ${S.own!==true?'':`<h4>링크 <span class="small">(치료사용 링크로 연 기기에만 보임)</span></h4>
  <div class="it"><b>환자용 링크</b><p class="small">누르면 로그인 없이 바로 열립니다. 링크를 가진 사람은 누구나 모든 기록을 보고 고칠 수 있으니 환자분에게만 보내 주세요.</p><div class="row"><button class="btn" data-link="p">환자용 QR과 링크</button></div></div>
@@ -1385,11 +1383,7 @@ async function saveFile(m,name,data,type,alt){if(!ready()){m.textContent='기록
  catch(e){m.textContent=e?.code==='declined'?'저장을 취소했습니다.':e?.code==='rate_limited'?'잠시 뒤 다시 눌러 주세요.':'이 화면에서는 파일을 저장할 수 없습니다. 이 일지를 휴대폰의 인터넷 앱(크롬, 삼성 인터넷)이나 컴퓨터에서 열어 주세요.'+(alt||'');return false}}
 /* 백업한 때: 치료사의 다른 기기에서도 알게 함께 쓰는 설정(bk)에도 남김 */
 const bkT=()=>{let t=0;try{t=+localStorage.getItem(BK)||0}catch(e){}return Math.max(t,S.bk||0)},BKN='pd-pain-bk-later';
-/* 치료사 홈: 연락처에 걸 수 있는 번호가 없으면 넣을 때까지 알림(cfgIn: 함께 쓰는 설정을 받은 뒤에만) */
-const telNo=()=>S.tel.no.replace(/[^\d+]/g,'');
 /* 치료사 홈: 기록이 7일 넘게 쌓였는데 백업한 지 30일이 지났거나 한 적이 없으면 알림. '나중에'를 누르면 7일 뒤에 다시 */
-function telCard(){if(S.own!==true||!S.cfgIn||telNo())return'';
- return `<section class="card" id="telCard"><h2>투석실 전화번호를 넣어 주세요</h2><p>번호가 없어서 환자분이 위험 증상을 적어도 전화 단추가 나오지 않습니다.</p><div class="row" style="margin-top:14px"><button class="btn" id="telGo">번호 넣기</button></div></section>`}
 function bkCard(){if(S.own!==true||!S.loaded)return'';const t=bkT();let l=0;try{l=+localStorage.getItem(BKN)||0}catch(e){}
  if(Date.now()-t<30*864e5||Date.now()-l<7*864e5||allKeys().filter(hasRec).length<7)return'';
  return `<section class="card" id="bkCard"><h2>기록을 백업해 주세요</h2><p>${t?`마지막 백업이 ${Math.floor((Date.now()-t)/864e5)}일 전입니다.`:'아직 백업한 적이 없습니다.'} <span class="small">건강 정보가 들어 있으니 다른 사람이 볼 수 없는 곳에 두세요.</span></p><div class="row" style="margin-top:14px"><button class="btn" id="bkNow">백업 파일 저장</button><button class="btn l" id="bkLater">나중에</button></div><p class="small" id="bkCM" role="status"></p></section>`}
@@ -1597,7 +1591,6 @@ view.addEventListener('click',e=>{const t=e.target.closest('button,[data-site]')
  if(t.id==='ssTg'){S.ssO={key:dKey(),open:t.getAttribute('aria-expanded')!=='true'};const y=scrollY;render();scrollTo(0,y);$('ssTg')?.focus({preventScroll:true});return}
  if(t.id==='pSave'){pSaveNow();return}
  if(t.id==='sos'){alOpen();return}
- if(t.id==='telGo'){settings();const e=$(S.tel.name?'telNo':'telName');e.closest('.it').scrollIntoView();e.focus({preventScroll:true});return}
  if(t.id==='bkNow'){bkSave($('bkCM')).then(ok=>{if(ok){render();snack('백업 파일을 저장했습니다. 내려받기 폴더를 확인해 주세요.')}});return}
  if(t.id==='bkLater'){try{localStorage.setItem(BKN,String(Date.now()))}catch(e){}const y=scrollY;render();scrollTo(0,y);return}
  if(t.dataset.oddgo){const[k,s,id]=t.dataset.oddgo.split('|');const x=ents(k,s).find(e=>e.id===id);S.date=k;S.tab='pd';S.sel=s==='hl'&&x&&odd('hl',k,x,'wt')?{wt:id}:{[s]:id};S.newE={};S.confirmDel='';render();view.querySelector('.oq')?.scrollIntoView({block:'center'});return}
@@ -1673,7 +1666,6 @@ dlg.addEventListener('click',async e=>{const t=e.target.closest('button')||e.tar
   t.dataset.cr==='go'?toCr(k,m):copyTo(PDC.linkOf(k,k.role),m,'복사했습니다. 크롬 주소창에 붙여 넣으세요.');return}
  if(t.dataset.pref){const k=t.dataset.pref;S.pref[k]=['agg','view'].includes(k)?t.dataset.v:+t.dataset.v;if(k==='view'){S.exT=undefined;S.trM=false}savePref();if(k==='font'&&dlg.querySelector('.gd')){guide();dlg.scrollTop=0;dlg.querySelector('[data-pref=font][aria-pressed=true]')?.focus({preventScroll:true})}else settings();render();return}
  if(t.id==='concSave'){const v=$('concIn').value.split(/[,\s]+/).map(x=>x.trim()).filter(x=>x&&!isNaN(+x)&&!hard('pd','conc',x));if(v.length){S.concs=v;saveCfg({concs:S.concs});settings();render()}return}
- if(t.id==='telSave'){S.tel={name:$('telName').value.trim(),no:$('telNo').value.trim()};saveCfg({tel:S.tel});settings();render();return}
  if(t.id==='sidSave'){const v=$('sidIn').value.trim();if(v&&!sidOk(v)){$('sidMsg').textContent='영어, 숫자, 붙임표(-)로 12자까지만 쓸 수 있고, 등록번호나 전화번호처럼 긴 숫자는 쓸 수 없습니다.';$('sidIn').focus();return}S.sid=v;saveCfg({sid:v});settings();$('sidMsg').textContent=v?'저장했습니다.':'연구 번호를 비웠습니다.';return}
  if(t.id==='help2'){guide();return}
  if(t.id==='trashBtn'){trSure='';trash();$('dlg').scrollTop=$('dlgB').scrollTop=0;return}if(t.id==='toSet'){settings();return}
@@ -1775,7 +1767,7 @@ function start(h){
    names(ids).then(()=>render());
   });
   db.doc('config/exercises').onSnapshot(s=>{const it=s.exists?s.data()?.items:null;if(!s.exists&&s.metadata?.fromCache)return;if(Array.isArray(it)&&it.length){S.exAt=s.data().at||0;S.exBy=s.data().by||null;S.exSet=true;if(!qc.ex)S.ex=structuredClone(it);names([S.exBy]).then(()=>render())}},()=>{});
-  db.doc('config/settings').onSnapshot(s=>{S.cfgIn=s.exists||!s.metadata?.fromCache;const o=s.exists?s.data()||{}:{},c=o.concs;if(Array.isArray(c)&&c.length)S.concs=c.map(String);if(isObj(o.tel))S.tel={name:String(o.tel.name||''),no:String(o.tel.no||'')};S.sid=sidOk(o.sid)?o.sid:'';S.bk=Math.max(S.bk||0,num(o.bk)||0);showCfg();render()},()=>{});
+  db.doc('config/settings').onSnapshot(s=>{const o=s.exists?s.data()||{}:{},c=o.concs;if(Array.isArray(c)&&c.length)S.concs=c.map(String);if(isObj(o.tel))S.tel={name:String(o.tel.name||''),no:String(o.tel.no||'')};S.sid=sidOk(o.sid)?o.sid:'';S.bk=Math.max(S.bk||0,num(o.bk)||0);showCfg();render()},()=>{});
  })();
 }
 
