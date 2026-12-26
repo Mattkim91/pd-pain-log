@@ -332,13 +332,14 @@ dialog::backdrop{background:rgba(15,18,22,.5)}
 <div id="snack" role="status" hidden></div>
 <div id="sv" aria-hidden="true" hidden></div>
 
-<script src="qrcode.js?v=2.4.0"></script>
-<script src="cloud.js?v=2.4.0"></script>
+<script src="qrcode.js?v=2.4.1"></script>
+<script src="cloud.js?v=2.4.1"></script>
 <script>
 {
 /* ---------- 버전 ---------- */
-const VERSION='2.4.0';
+const VERSION='2.4.1';
 const CHANGES=[
+ ['2.4.1','2026-12-26',['안 아프다고 누른 뒤에도 통증을 더 적을 수 있다고 홈과 통증 탭에 보여 줍니다. 통증을 적으면 그날 점수는 적은 통증으로 바뀝니다.','같은 날 통증을 적었으면, 안 아프다고 누른 것은 통증 횟수와 월간 기록의 점수 평균에서 뺍니다. 적어 둔 내용은 그대로입니다.']],
  ['2.4.0','2026-12-26',['안 아픈 때와 안 아픈 날을 나눴습니다. 낮에는 "지금은 안 아파요"가 나오고, 오후 5시부터 "오늘 안 아팠어요"가 나옵니다. 저녁에 이 단추를 눌러야 안 아픈 날이 됩니다.','아침 첫 디딤이 0점이라고 해서 그날 통증이 0점으로 나오지 않습니다. 지난 기록도 같은 방법으로 다시 계산하며, 적어 둔 내용은 그대로입니다.','통증을 적을 때 상황을 고르지 않았으면 저장한 뒤 홈에서 한 번 묻습니다. 건너뛰어도 됩니다.','위 혈압과 아래 혈압 가운데 하나만 적으면 빠졌다고 알려 줍니다.','분석용 파일에 하루 전체가 안 아팠는지 확인되지 않은 날과, 단추로 남긴 0점이 하루 전체인지가 들어갑니다.']],
  ['2.3.0','2026-12-26',['최근 7일 요약의 "적게 한 운동"을 운동을 적은 날만 세어 보여 줍니다. 적지 않은 날까지 안 한 것으로 세어, 다 한 운동도 적게 한 것으로 나오던 문제를 고쳤습니다.','지난 날짜를 보다가 앱을 나간 지 30분이 넘어 다시 열면 오늘 날짜로 돌아옵니다. 지난 날짜에 적으면 저장 안내에 그 날짜가 함께 나옵니다.','통증 부위를 손가락으로 누를 때 생기던 검은 네모 테두리를 없앴습니다.','화면 아래 안내줄이 통증 저장 단추를 덮던 문제를 고쳤습니다.','좁은 화면에서 글자를 크게 하면 낱말이 중간에 끊기고 시간이 잘리던 문제를 고쳤습니다.','치료사 화면: 위험 증상 때 연락할 전화번호가 비어 있으면 홈에 알림이 나옵니다.']],
  ['2.2.1','2026-12-26',['삼성 인터넷으로 연 앱에서 홈 뒤로가기 안내가 한 번 나온 뒤에는 다시 나오지 않던 문제를 고쳤습니다. 다만 삼성 인터넷에서는 앱을 열고 아무것도 누르지 않은 채 뒤로가기를 누르면 안내 없이 닫힐 수 있습니다. 크롬에서 깐 앱은 괜찮습니다.']],
@@ -671,10 +672,10 @@ function one(sec,f,list,e=ent(sec)){const cur=e?.[f]??'';
 const monthBtn=sec=>`<button class="lnk" data-month="${sec}">월간 기록<i class="cv" aria-hidden="true"></i></button>`;
 const monthRow=list=>`<div class="opt" style="--n:2">${list.map(s=>`<button class="btn l" data-month="${s}">${COLS[s][0]}</button>`).join('')}</div>`;
 const dt=()=>S.date===today()?'오늘':fmt(S.date);
-function entBar(sec,sum,list=ents(S.date,sec)){
+function entBar(sec,sum,list=ents(S.date,sec),add=list.length?`이 날 ${list.length}번 기록함`:'첫 기록'){
  const cur=S.sel[sec];
  return `<div class="ents" role="group" aria-label="${fmt(S.date)} 기록 목록">${list.map(e=>`<button class="ent" data-pick="${sec}" data-id="${esc(e.id)}" aria-pressed="${cur===e.id}">${esc(e.t||'시간 없음')}<small>${esc(sum(e)||'내용 없음')}${odds(sec,S.date,e).length?' · 확인 필요':''}</small></button>`).join('')}
- <button class="ent add" data-pick="${sec}" data-id="" aria-pressed="${!cur}">새 기록<small>${list.length?`이 날 ${list.length}번 기록함`:'첫 기록'}</small></button></div>`}
+ <button class="ent add" data-pick="${sec}" data-id="" aria-pressed="${!cur}">새 기록<small>${add}</small></button></div>`}
 /* 고르거나 새로 적은 기록의 시간과 지우기. more: 뒤에 붙일 단추 */
 function entFoot(sec,more=''){const e=ent(sec),cd=S.confirmDel===sec;if(!e&&!more)return'';
  return `<div class="ft">${e?`<label class="f"><span>적은 시간</span><input type="time" id="t-${sec}" data-f="t" value="${esc(e.t??'')}"></label><button class="btn ${cd?'r':'o'}" data-del="${sec}">${cd?'정말 지울까요?':'지우기'}</button>`:''}${more}</div>`}
@@ -708,7 +709,8 @@ const amBare=e=>!!e.am&&!(e.sites||[]).length&&!moreN(e)&&!e.belly&&pSits(e).len
    하루 값이 0이 되려면 하루 전체를 말하는 0점(zAll)이 있어야 함. 첫 디딤 0점이나 낮의 0점만 있는 날은 값 없음(zPend).
    whole이 없는 기록(2.3.0까지의 단추, 통증 기록 화면의 0점)은 시간이 저녁이거나 비어 있으면(지난 날짜에 적음) 하루 전체로 봄 */
 const EVE='17:00',zAll=e=>pScore(e)===0&&!e.am&&(e.whole??(!e.t||e.t>=EVE)),zPend=k=>painDay(k,'worst','max')==null&&ents(k,'pain').some(e=>pScore(e)===0);
-const noneT=e=>zAll(e)?'하루 안 아픔':'그때 안 아픔';
+/* hurtK: 그날 아픈 기록이 있음. 그러면 단추로 남긴 0점은 '하루'라고 하지 않고, 횟수와 평균에서도 뺌 */
+const hurtK=k=>ents(k,'pain').some(e=>pScore(e)>0),noneT=(e,k)=>!zAll(e)?'그때 안 아픔':!hurtK(k)?'하루 안 아픔':e.t?'그때 안 아픔':'안 아픔';
 function painDay(k,ctx='worst',agg=S.pref.agg){if(ctx==='am'){const v=amV(k);if(v!=null)return v}const all=ents(k,'pain'),real=all.filter(e=>!e.none);const v=(real.length?real:all).map(e=>painEntryVal(e,ctx)).filter(x=>x!=null);if(!v.length||ctx==='worst'&&v.every(x=>x===0)&&!all.some(zAll))return null;return agg==='mean'?Math.round(avg(v)*10)/10:Math.max(...v)}
 /* 몸 그림 칸 [x, y, 너비, 높이, 글자 줄들]. 칸 전체(글자 포함)를 누르면 골라짐. 오른쪽은 왼쪽을 뒤집은 자리 */
 const ZN=(()=>{const z={low:[108,14,104,54,['허리 가운데']],lsC:[124,74,72,54,['허리 밑','가운데']]};
@@ -759,7 +761,7 @@ function todoCard(){if(S.date>today())return'';
  const pd=ents(S.date,'pd').filter(e=>[e.uf,e.ufDay,e.drain0].some(hasV)).pop(),wt=ents(S.date,'hl').find(e=>hasV(e.wt)),pn=ents(S.date,'pain').filter(e=>!amBare(e)),ps=painDay(S.date),pz=zPend(S.date),sv=painDay(S.date,'am'),ex=exPct(S.date)||0;
  const am=[['투석','pd',pd?(hasV(pd.uf)?`제수 ${pd.uf}`:'투석 기록함'):''],[bpH('아침')||'혈압','am',bpv('아침')],['첫 디딤 통증','step',sv==null?'':`첫 디딤 ${sv}점`],['체중','wt',wt?wt.wt+'kg':'']],lf=am.filter(x=>!x[2]);
  const it=[[!lf.length,'아침 기록',!lf.length?am.map(x=>x[2]).join(' · '):lf.length===am.length&&!bpH('아침')?'투석, 혈압, 첫 디딤 통증, 체중':'남은 것: '+lf.map(x=>x[0]).join(', '),'pd',lf.length===am.length||!lf.length?'':lf[0][1]],
-  [pn.length>0&&!pz,'통증',(pz||!pn.length)&&isT&&!pRO()&&!ld()&&nowHM()>=EVE?'오늘 어땠는지 아직 안 적음':pz&&pn.length?`${pn.at(-1).t||'낮에'} 안 아픔`:pn.length?(ps===0?'안 아픈 날':ps==null?'기록함':`${pn.length}번 기록 · ${S.pref.agg==='mean'?'평균':'가장 심할 때'} ${ps}점`):pRO()?ld()?ldT():'아직 기록 없음':'아플 때마다 적습니다','pain','']];
+  [pn.length>0&&!pz,'통증',(pz||!pn.length)&&isT&&!pRO()&&!ld()&&nowHM()>=EVE?'오늘 어땠는지 아직 안 적음':pz&&pn.length?`${pn.at(-1).t||'낮에'} 안 아픔`:pn.length?(ps===0?'안 아픈 날':ps==null?'기록함':`${pn.filter(e=>!e.none).length}번 기록 · ${S.pref.agg==='mean'?'평균':'가장 심할 때'} ${ps}점`):pRO()?ld()?ldT():'아직 기록 없음':'아플 때마다 적습니다','pain','']];
  const xp=exPv(S.date);
  if(exOnL(S.date).length)it.push([ex>=100,'운동',ex?`${ex}% 했습니다${xp?' · 운동 후 통증 '+xp:isT&&ex>=100?' · 운동 후 통증도 골라 주세요':''}`:day(S.date).rev?.skip?'쉼: '+day(S.date).rev.skip:`${exOnL(S.date).length}가지`,'ex',isT&&ex>=100&&!xp?'exaf':'']);
  const pm=bpv('저녁'),rv=['walk','act','med'].filter(f=>day(S.date).rev?.[f]).length;
@@ -774,9 +776,9 @@ function wk7(){const L=[...Array(7)].map((_,i)=>addD(S.date,i-6));
 function hero(){const fut=S.date>today(),isT=S.date===today(),l=ents(S.date,'pain'),x=painDay(S.date),hurt=l.some(e=>pScore(e)>0);
  /* noon: 아직 하루를 다 말할 수 없는 때. 그때는 '지금은 안 아파요'만 묻고, 저녁부터 '오늘 안 아팠어요'를 물음 */
  const noon=isT&&nowHM()<EVE,z0=l.filter(e=>pScore(e)===0&&!e.am).at(-1),n=l.find(e=>e.none&&zAll(e))||(noon?l.filter(e=>e.none).at(-1):null);
- const v=fut?'<p class="hv t">아직 오지 않은 날</p>':x==null?`<p class="hv t">${ld()?ldT():z0?esc(z0.t||'낮에')+' 안 아픔':amV(S.date)===0?'첫 디딤 0점':'기록 없음'}</p>`:x===0?'<p class="hv t">안 아픈 날</p>':`<p class="hv"><b>${x}</b>점</p>`;
+ const v=fut?'<p class="hv t">아직 오지 않은 날</p>':x==null?`<p class="hv t">${ld()?ldT():z0?esc(z0.t||'낮에')+' 안&nbsp;아픔':amV(S.date)===0?'첫 디딤 0점':'기록 없음'}</p>`:x===0?'<p class="hv t">안 아픈 날</p>':`<p class="hv"><b>${x}</b>점</p>`;
  return `<section class="card hero"><div class="ht"><div><h2>${dt()} 통증</h2>${v}</div>${wk7()}</div>
- ${fut?'':pRO()?'<p class="small">통증 기록은 환자분만 적을 수 있습니다.</p>':`<div class="hb"><button class="btn hp" data-go="newpain">${hasDraft()?'쓰던 통증 기록 이어쓰기':'통증 기록하기'}</button>${hurt||n||x===0?'':`<button class="btn l" id="pNone" data-nw="${noon?1:0}">${noon?'지금은 안 아파요':isT?'오늘 안 아팠어요':'안 아팠어요'}</button>`}</div>${n&&!hurt?`<p class="hn"><i class="tk" aria-hidden="true"></i>${zAll(n)?'안 아픈 날로 기록했습니다':'지금은 안 아프다고 적었습니다'}<button class="lnk" data-undonone="${esc(n.id)}">취소</button></p>`:''}`}</section>`}
+ ${fut?'':pRO()?'<p class="small">통증 기록은 환자분만 적을 수 있습니다.</p>':`<div class="hb"><button class="btn hp" data-go="newpain">${hasDraft()?'쓰던 통증 기록 이어쓰기':'통증 기록하기'}</button>${hurt||n||x===0?'':`<button class="btn l" id="pNone" data-nw="${noon?1:0}">${noon?'지금은 안 아파요':isT?'오늘 안 아팠어요':'안 아팠어요'}</button>`}</div>${n&&!hurt?`<p class="hn"><i class="tk" aria-hidden="true"></i>${zAll(n)?'안 아픈 날로 기록했습니다':'지금은 안 아프다고 적었습니다'}<button class="lnk" data-undonone="${esc(n.id)}">취소</button></p><p class="small">${isT?'그 뒤에 아프면':'아팠던 때가 있으면'} 통증을 더 적을 수 있습니다.</p>`:''}`}</section>`}
 function ckList(f,list,o={}){const v=S.pdr.v,cur=v[f];
  return `<div class="cks${o.w?' w'+o.w:''}" role="group">${list.map(x=>{const[k,l]=Array.isArray(x)?x:[x,x];const on=o.single?cur===k:(cur||[]).includes(k);
   return `<label class="ck${o.red?.includes(k)?' red':''}"><input type="checkbox" data-pf="${f}" data-v="${esc(k)}"${o.single?' data-single="1"':''}${o.none===k?' data-none="1"':''}${on?' checked':''}><span>${esc(pl(l))}</span></label>`}).join('')}</div>`}
@@ -813,11 +815,11 @@ function alertBar(){const L=[];
 function vPainRO(){const L=ents(S.date,'pain'),on=S.sel.pain,c={};for(const e of L)for(const s of e.sites||[])c[s]=(c[s]||0)+1;
  const heat=Object.fromEntries(SITES.map(([s])=>[s,{n:c[s]||0,r:c[s]?.75:0}])),past=[];
  for(const k of allKeys().filter(k=>k<S.date).reverse()){for(const e of ents(k,'pain').reverse())past.push({k,e});if(past.length>=10)break}
- const rec=e=>{const s=pScore(e);return `<article class="rec${on===e.id?' on':''}" data-rec="${esc(e.id)}"><div class="rs" style="background:${s>7?'var(--painD);color:#fff':s>0?nrsCol(s):'#e6f3f5'}">${s??'–'}<small>점</small></div><div class="rh"><b>${esc(e.t||'시간 없음')}</b><p>${e.none?noneT(e):esc((COLS.pain[1].find(c=>c[0]==='부위')||[0,()=>''])[1](e)||'부위 없음')}</p></div>${e.none?'':(D=>D.length?`<dl>${D.map(([l,v])=>`<dt>${l}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'')(COLS.pain[1].slice(1).filter(c=>!['부위','점수'].includes(c[0])).map(([l,f])=>[l,f(e)]).filter(x=>hasV(x[1])))}</article>`};
+ const rec=e=>{const s=pScore(e);return `<article class="rec${on===e.id?' on':''}" data-rec="${esc(e.id)}"><div class="rs" style="background:${s>7?'var(--painD);color:#fff':s>0?nrsCol(s):'#e6f3f5'}">${s??'–'}<small>점</small></div><div class="rh"><b>${esc(e.t||'시간 없음')}</b><p>${e.none?noneT(e,S.date):esc((COLS.pain[1].find(c=>c[0]==='부위')||[0,()=>''])[1](e)||'부위 없음')}</p></div>${e.none?'':(D=>D.length?`<dl>${D.map(([l,v])=>`<dt>${l}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'')(COLS.pain[1].slice(1).filter(c=>!['부위','점수'].includes(c[0])).map(([l,f])=>[l,f(e)]).filter(x=>hasV(x[1])))}</article>`};
  return `<section class="card" data-sec="pain"><div class="hd"><h2>${dt()} 통증</h2>${monthBtn('pain')}</div>
  ${L.length?Object.keys(c).length?`<div class="bm ro"><div>${L.map(rec).join('')}</div>${bodySvg([],heat,'번')}</div>`:L.map(rec).join(''):`<p class="none">${ld()?ldT():'이 날은 통증 기록이 없습니다.'}</p>`}
  <p class="small">통증 기록은 환자분만 적고 고칠 수 있습니다.</p></section>${stripCard()}
- ${past.length?`<section class="card"><h2>그 전 기록</h2><div class="lk">${past.slice(0,10).map(({k,e})=>`<button data-dr="${esc(k+'|'+e.id)}"><span>${fmt(k)} ${esc(e.t||'')}<small>${esc(e.none?noneT(e):(e.sites||[]).map(sname).join(', ')||pSits(e).map(x=>NSH[x]).filter(Boolean).join(', ')||'부위 없음')}</small></span><span class="sc">${pScore(e)??'–'}점</span></button>`).join('')}</div></section>`:''}`}
+ ${past.length?`<section class="card"><h2>그 전 기록</h2><div class="lk">${past.slice(0,10).map(({k,e})=>`<button data-dr="${esc(k+'|'+e.id)}"><span>${fmt(k)} ${esc(e.t||'')}<small>${esc(e.none?noneT(e,k):(e.sites||[]).map(sname).join(', ')||pSits(e).map(x=>NSH[x]).filter(Boolean).join(', ')||'부위 없음')}</small></span><span class="sc">${pScore(e)??'–'}점</span></button>`).join('')}</div></section>`:''}`}
 function vPain(){if(pRO())return vPainRO();
  const d=pDraft(),v=d.v,e=ent('pain'),sc=v.score;const cd=S.confirmDel==='pain';
  const rf=(v.sym||[]).filter(x=>FLAGS.includes(x));
@@ -826,7 +828,7 @@ function vPain(){if(pRO())return vPainRO();
  const list=ents(S.date,'pain'),sits=NRS.filter(([k])=>(v.sits||[]).includes(k)),ssv=ssN(v.ss,v.sits||[]),ssOpen=S.ssO?.key===d.key?S.ssO.open:!!ssv;
  return `<section class="card" data-sec="pain"><div class="hd"><h2>${dt()} 통증</h2>${monthBtn('pain')}</div>
  ${od.length?`<div class="quick"><div><b>저장하지 않은 통증 기록이 있습니다</b><div class="small">누르면 이어서 쓸 수 있습니다.</div></div><div class="row">${od.slice(0,3).map(x=>{const[k,id]=x.key.split('|');return `<button class="btn o" data-dr="${esc(x.key)}">${fmt(k)} ${esc(x.v.t||'')} ${id?'고치던 기록':'새 기록'}</button>`}).join('')}</div></div>`:''}
- ${list.length||e?entBar('pain',x=>{if(x.none)return noneT(x);const s=pScore(x);const st=pSits(x).map(k=>{const l=NSH[k];return l&&hasSs(x)?l+' '+sitScore(x,k):l}).filter(Boolean);return s==null?'':`${s}점${st.length?' · '+st.join('·'):''}`}):''}
+ ${list.length||e?entBar('pain',x=>{if(x.none)return noneT(x,S.date);const s=pScore(x);const st=pSits(x).map(k=>{const l=NSH[k];return l&&hasSs(x)?l+' '+sitScore(x,k):l}).filter(Boolean);return s==null?'':`${s}점${st.length?' · '+st.join('·'):''}`},list,(n=>n?`이 날 ${n}번 기록함`:list.length?(S.date===today()?'아프면 적기':'아팠으면 적기'):'첫 기록')(list.filter(x=>!x.none&&!amBare(x)).length)):''}
  ${S.pflash?`<div class="ok" role="status">${esc(S.pflash)}</div>`:''}
  ${e?`<div class="fh"><div><b>${esc(e.t||'시간 없음')} 기록 고치는 중</b><div class="small">${e.by?esc(who(e.by))+' · ':''}${e.at?when(e.at):''}</div>${d.reb?'<div class="small redt">고치는 사이 바뀐 내용을 합쳤습니다. 저장하면 내가 고친 칸만 바뀝니다.</div>':''}</div>
  <div class="row"><label class="f"><span>아팠던 시간 ${must()}</span><input type="time" data-pf="t" value="${esc(v.t??'')}"></label>
@@ -1237,7 +1239,7 @@ function vTalk(){const all=noteAll();
 /* ---------- 월간 누적 ---------- */
 const sname=s=>SITES.find(x=>x[0]===s)?.[1]||s;
 const COLS={
- pain:['통증',[['점수',e=>pScore(e)],['상황',e=>pSits(e).map(k=>{const l=NRS.find(n=>n[0]===k)?.[1];return l&&hasSs(e)?`${l} ${sitScore(e,k)}`:l}).filter(Boolean).join(', ')],['부위',e=>e.none?noneT(e):(e.sites||[]).map(sname).join(', ')],['배 상태',e=>BELLY.find(b=>b[0]===e.belly)?.[1]],['느낌',e=>(e.qual||[]).join(', ')],['편해진 것',e=>(e.relief||[]).join(', ')],['걸을 때 짚은 것',e=>(e.aid||[]).join(', ')],['못 걷기까지',e=>e.walkT],['앉은 뒤 닿는 곳',e=>(e.sitC||[]).map(pl).join(', ')],['함께 느낀 증상',e=>pSym(e).join(', ')],['메모',e=>e.memo]]],
+ pain:['통증',[['점수',e=>pScore(e)],['상황',e=>pSits(e).map(k=>{const l=NRS.find(n=>n[0]===k)?.[1];return l&&hasSs(e)?`${l} ${sitScore(e,k)}`:l}).filter(Boolean).join(', ')],['부위',(e,k)=>e.none?noneT(e,k):(e.sites||[]).map(sname).join(', ')],['배 상태',e=>BELLY.find(b=>b[0]===e.belly)?.[1]],['느낌',e=>(e.qual||[]).join(', ')],['편해진 것',e=>(e.relief||[]).join(', ')],['걸을 때 짚은 것',e=>(e.aid||[]).join(', ')],['못 걷기까지',e=>e.walkT],['앉은 뒤 닿는 곳',e=>(e.sitC||[]).map(pl).join(', ')],['함께 느낀 증상',e=>pSym(e).join(', ')],['메모',e=>e.memo]]],
  pd:['투석',[['농도',e=>e.conc],['초기 배액',e=>e.drain0],['총 제수',e=>e.uf],['평균 저류',e=>e.dwell],['추가·부족',e=>e.dwellAdj],['1일 총 제수',e=>e.ufDay],['마지막 주입',e=>e.lastFill],['낮 교환',e=>[e.dConc,e.dDrain,e.dFill].some(x=>x!=null&&x!=='')?`${e.dConc??''}% 배액 ${e.dDrain??''} 주입 ${e.dFill??''}`:''],['배액 상태',e=>lab(LOOK,e.look)],['비고',e=>e.note]]],
  bp:['혈압',[['언제',e=>e.when],['수축기',e=>e.s],['이완기',e=>e.d],['맥박',e=>e.p],['메모',e=>e.memo]]],
  hl:['체중·혈당',[['체중',e=>e.wt],['잴 때 배에 투석액',e=>lab(WTB,e.wtB)],['혈당',e=>e.glu],['혈당 때',e=>e.gluWhen],['부종',e=>e.edema],['메모',e=>e.memo]]],
@@ -1256,13 +1258,13 @@ function monthView(){
  }else{
   const rows=ks.slice().reverse().flatMap(k=>ents(k,S.monSec).reverse().map(e=>({k,e})));
   cols=cols.filter(([l,f])=>l!=='배 상태'||rows.some(r=>f(r.e))); /* 더는 묻지 않는 칸은 답이 있을 때만 */
-  const av=cols.map(([,f])=>{const v=rows.map(r=>f(r.e)).filter(x=>x!==''&&x!=null&&!isNaN(+x)).map(Number);return v.length?Math.round(avg(v)*10)/10:''});
+  const av=cols.map(([,f])=>{const v=rows.filter(r=>!(S.monSec==='pain'&&r.e.none&&hurtK(r.k))).map(r=>f(r.e,r.k)).filter(x=>x!==''&&x!=null&&!isNaN(+x)).map(Number);return v.length?Math.round(avg(v)*10)/10:''});
   /* 체중 평균은 잰 상태별로 나눠서 보여 줌 */
   const wm=S.monSec==='hl'?Object.keys(WBS).map(b=>[b,rows.filter(r=>(r.e.wtB||'')===b).map(r=>num(r.e.wt)).filter(x=>x!=null)]).filter(x=>x[1].length):[];
   if(wm.length>1)av[0]=wm.map(([b,v])=>`${r1(avg(v))} (${WBS[b]} ${v.length}번)`).join(', ');
   body=rows.length?`<p class="small">기록 ${rows.length}건 (${new Set(rows.map(r=>r.k)).size}일), 최근 기록이 위에 있습니다. 숫자 칸 평균: ${cols.map(([l],i)=>av[i]!==''?`${l} ${av[i]}`:'').filter(Boolean).join(' · ')||'없음'}</p>
   <div class="scroll"><table class="stack"><thead><tr><th>날짜</th><th>시간</th>${cols.map(([l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>
-  ${rows.map(({k,e})=>`<tr><td><b>${fmt(k)}</b></td><td>${esc(e.t||'')}</td>${cols.map(([,f])=>{const v=f(e);return `<td class="${typeof v==='string'&&v.length>8?'l':''}">${esc(v??'')}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="hint">이 달에는 기록이 없습니다.</p>';
+  ${rows.map(({k,e})=>`<tr><td><b>${fmt(k)}</b></td><td>${esc(e.t||'')}</td>${cols.map(([,f])=>{const v=f(e,k);return `<td class="${typeof v==='string'&&v.length>8?'l':''}">${esc(v??'')}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="hint">이 달에는 기록이 없습니다.</p>';
  }
  $('dlgA').innerHTML=`<button id="mPrev" aria-label="이전 달"><i class="cv l" aria-hidden="true"></i></button><button id="mNext" aria-label="다음 달"><i class="cv" aria-hidden="true"></i></button><button id="dlgX">닫기</button>`;
  $('dlgB').innerHTML=body;
@@ -1293,7 +1295,7 @@ function guide(){
  <p class="hint" style="margin-top:22px">매일 조금씩 적으면 통증이 무엇과 함께 오르내리는지 알 수 있습니다. 담당 치료사도 함께 봅니다.</p>
  <h4>하루에 적는 것</h4>
  <div class="st"><b>아침</b><div>홈에서 <b>아침 기록</b>을 누릅니다. 투석기 화면의 숫자를 옮겨 적습니다. 이어서 혈압을 적고, <b>처음 디딜 때 통증 점수</b>를 누르고, 체중을 적습니다. 안 아픈 날도 0을 눌러 주세요.</div></div>
- <div class="st"><b>아플 때</b><div>홈에서 <b>통증 기록하기</b>를 누르고 <b>아픈 곳</b>과 <b>점수</b>를 고른 뒤 <b>저장</b>을 누릅니다. 하루 종일 안 아팠으면 저녁에 <b>오늘 안 아팠어요</b>를 누릅니다.${isTh()?' 통증 기록은 환자분만 적고, 치료사 화면에서는 볼 수만 있습니다.':''}</div></div>
+ <div class="st"><b>아플 때</b><div>홈에서 <b>통증 기록하기</b>를 누르고 <b>아픈 곳</b>과 <b>점수</b>를 고른 뒤 <b>저장</b>을 누릅니다. 하루 종일 안 아팠으면 저녁에 <b>오늘 안 아팠어요</b>를 누릅니다. 안 아프다고 누른 뒤에도 통증을 더 적을 수 있습니다.${isTh()?' 통증 기록은 환자분만 적고, 치료사 화면에서는 볼 수만 있습니다.':''}</div></div>
  <div class="st"><b>운동할 때</b><div><b>운동</b>에서 한 번 할 때마다 칸 하나를 누릅니다. 다 하고 나면 통증이 <b>줄었음, 그대로, 늘었음</b> 중 하나를 누릅니다.</div></div>
  <div class="st"><b>저녁</b><div>홈에서 <b>저녁 혈압</b>을 적고, 자기 전에 <b>하루 마무리</b> 세 가지를 누릅니다.</div></div>
  <div class="st"><b>이상할 때</b><div>홈에서 <b>몸에 이상이 있어요</b>를 누릅니다. 기록보다 연락이 먼저입니다. <b>${t119}</b></div></div>
